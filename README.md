@@ -1,6 +1,6 @@
-# 研究開発ガイド（VS Code / AI / 3D姿勢計測）
+# 西海研　公開資料集
 
-VS Code の導入・無料AI連携・3カメラによる跳躍3次元姿勢計測システムの設計と実施手順をまとめた静的サイトです。
+環境構築・演習・個別研究タスクの資料のうち、公開してよいものをまとめた静的サイトです。非公開の資料は別の限定公開サイト（西海研　非公開ノート）で管理しています。
 
 ## 公開サイト
 
@@ -10,26 +10,29 @@ GitHub Pages で公開中（`main` ブランチのルートから配信、`index
 
 ## 収録ファイル
 
-| ファイル | 内容 |
-|---|---|
-| `index.html` | 入口ページ。「環境構築」「個別研究タスク」の2カテゴリで資料を一覧(別紙は載せない) |
-| `setup-vscode-ai.html` | 環境構築：VS Code 導入・AI連携 |
-| `rstudio-setup.html` | 環境構築：RStudio 導入・AI連携 |
-| `rstudio-visualization-sample.html` | 別紙：可視化サンプルコード(RStudio ページからのみ辿る) |
-| `pose-measurement-system.html` | 個別研究タスク：カエル跳躍の3次元姿勢計測。別紙へのリンクを内包 |
-| `part4-bessi-procedure.html` | 別紙：PART 04 実施手順書(カエルのページからのみ辿る) |
-| `sample-visualizations.R` | RStudio用サンプルコード(任意。ローカルで使用) |
+| ファイル | 区分 | 内容 |
+|---|---|---|
+| `index.html` | — | 入口ページ。「環境構築(SETUP/HOWTO)」「演習(PRACTICE)」「個別研究タスク(TASK)」で一覧(別紙は載せない) |
+| `setup-vscode-ai.html` | SETUP | VS Code 導入・AI連携、Python / C++ の言語環境 |
+| `rstudio-setup.html` | SETUP | RStudio 導入・AI連携 |
+| `rstudio-visualization-sample.html` | 別紙 | 可視化サンプルコード(RStudio ページからのみ辿る) |
+| `setup-opencv-camera.html` | SETUP | OpenCV だけでカメラキャプチャ(最小構成) |
+| `setup-opencv-opengl.html` ほか `-cpp` / `-python` | SETUP | OpenCV + OpenGL 高速カメラ描画 |
+| `setup-sparkle-opengl.html` | SETUP | キラキラエフェクト OpenGL組み込み手順書 |
+| `setup-unity-viverse-login.html` | SETUP | Unity に VIVERSE ログイン認証を組み込む |
+| `setup-website-claude-code.html` | HOWTO | Web サイト開発の実施要領(Claude Code + GitHub Pages) |
+| `rstudio-exam-practice.html` | PRACTICE | 災害対応シナリオで学ぶ R 可視化演習 |
+| `code/` `data/` `img/` `widgets/` | — | 各ページが参照するコード・データ・画像・埋め込み図 |
+| `sample-visualizations.R` | — | RStudio用サンプルコード(任意。ローカルで使用) |
 
-今後、環境構築には RStudio 導入など、個別研究タスクには別のタスクを、それぞれ index にカードを足す形で追加できます。
-
-すべて単一HTML（外部依存はGoogle Fontsのみ）。相互リンク済みで、そのまま公開できます。
+個別研究タスクは現在、公開している資料がありません(index には「準備中」の枠のみ)。
 
 ## GitHub Pages で公開する
 
 ### 方法1：ブラウザだけで（コマンド不要）
 
 1. GitHub で新しいリポジトリを作成（例 `research-guide`、Public）。
-2. リポジトリの「Add file」→「Upload files」で、上記3ファイルをアップロードしてコミット。
+2. リポジトリの「Add file」→「Upload files」で、サイトのファイル一式をアップロードしてコミット。
 3. リポジトリの **Settings → Pages** を開く。
 4. **Build and deployment → Source** を「Deploy from a branch」、**Branch** を `main` / `/ (root)` に設定して Save。
 5. 数十秒〜数分後、`https://<ユーザー名>.github.io/<リポジトリ名>/` で公開されます（`index.html` が入口）。
@@ -37,9 +40,9 @@ GitHub Pages で公開中（`main` ブランチのルートから配信、`index
 ### 方法2：git コマンドで
 
 ```bash
-# ローカルの作業フォルダに3ファイルを置いた状態で
+# ローカルの作業フォルダにサイトのファイル一式を置いた状態で
 git init
-git add index.html setup-vscode-ai.html pose-measurement-system.html part4-bessi-procedure.html README.md
+git add .
 git commit -m "Add research dev guide site"
 git branch -M main
 git remote add origin https://github.com/<ユーザー名>/<リポジトリ名>.git
@@ -52,4 +55,3 @@ push 後、上記「方法1」の手順3〜4で Pages を有効化します。
 
 - 公開URLは `https://<ユーザー名>.github.io/<リポジトリ名>/`。ユーザーサイト（`<ユーザー名>.github.io` という名前のリポジトリ）にすると、URLは `https://<ユーザー名>.github.io/` になります。
 - 非公開にしたい場合は、Private リポジトリ + GitHub Pages（有料プランのアクセス制御）や、社内ホスティング、Netlify/Cloudflare Pages なども選べます。
-- 資料内で参照している DANNCE / anipose / PyTorch3D 等のツールは更新が速いため、リンク先の現行版を随時確認してください。

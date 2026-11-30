@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>環境構築 — キラキラエフェクト OpenGL組み込み手順書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EBEEF4;--panel:#FFFFFF;--ink:#131A2B;--muted:#5C6579;--line:#DCE1EA;
+    --primary:#3B3E9E;--sp:#66850F;--sp-soft:#F3F6E6;
+    --code-bg:#0E1526;--code-ink:#D9E2F1;--code-dim:#7A88A8;--code-cm:#6E7F9E;--code-add:#A9D44B;
+    --radius:14px;
+    --display:"Space Grotesk","Noto Sans JP",sans-serif;
+    --body:"Noto Sans JP",sans-serif;--mono:"JetBrains Mono",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.8;letter-spacing:.01em;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 22px 96px;}
+
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sp);margin:0 0 14px;font-weight:600;}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,5.4vw,42px);line-height:1.2;margin:0 0 16px;letter-spacing:-.01em;}
+  .lede{color:var(--muted);font-size:16px;max-width:62ch;margin:0 0 30px;}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 50px;}
+  .toc a{font-family:var(--mono);font-size:12.5px;padding:6px 13px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;}
+  .toc a:hover{border-color:var(--sp);color:var(--sp);}
+
+  section{margin:0 0 8px;}
+  .part{display:flex;align-items:baseline;gap:14px;margin:40px 0 20px;padding-top:12px;}
+  .part .no{font-family:var(--mono);font-weight:600;font-size:13px;color:var(--sp);letter-spacing:.1em;white-space:nowrap;}
+  .part h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,3.6vw,26px);margin:0;line-height:1.25;}
+  .part .rule{flex:1;height:1px;background:var(--line);align-self:center;}
+  section > p{font-size:14.5px;}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:24px;overflow:hidden;}
+  .card.spine{border-left:5px solid var(--sp);}
+  .card-body{padding:20px 26px 24px;}
+  .card h3{font-family:var(--display);font-size:18px;margin:0 0 4px;}
+  .card .sub{font-size:13px;color:var(--muted);margin:0 0 12px;}
+  ul.pts{margin:0;padding-left:20px;}
+  ul.pts li{margin:6px 0;font-size:14px;}
+
+  .mono{font-family:var(--mono);font-size:12.5px;}
+  code{font-family:var(--mono);font-size:12.5px;background:#EEF1F7;padding:1px 6px;border-radius:5px;white-space:nowrap;}
+
+  /* 全体像フロー */
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:4px 0 14px;}
+  .flow .node{flex:1 1 150px;min-width:140px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;}
+  .flow .node b{display:block;font-family:var(--display);font-size:15px;}
+  .flow .node small{color:var(--muted);font-size:12.5px;line-height:1.6;display:block;margin-top:4px;}
+  .flow .node .mono{color:var(--sp);font-size:12px;}
+  .flow .arrow{align-self:center;color:var(--sp);font-weight:700;font-family:var(--mono);}
+
+  /* 編集カード */
+  .edit{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--sp);border-radius:var(--radius);margin:22px 0;overflow:hidden;}
+  .edit-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:16px 24px;border-bottom:1px solid var(--line);}
+  .edit-head .badge{font-family:var(--mono);font-weight:600;font-size:12px;color:#fff;background:var(--sp);border-radius:8px;padding:3px 10px;white-space:nowrap;}
+  .edit-head h3{font-family:var(--display);font-size:17px;margin:0;}
+  .filechip{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:#EEF1F7;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-left:auto;white-space:nowrap;}
+  .edit-body{padding:8px 24px 22px;}
+  .where{font-size:13.5px;color:var(--muted);margin:12px 0 6px;}
+  .where b{color:var(--ink);}
+  .label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin:16px 0 6px;}
+
+  /* コードブロック(JSで .cb に包む) */
+  figure.codebox{margin:0;}
+  .cb{border-radius:11px;overflow:hidden;border:1px solid #1D2740;margin:6px 0 0;}
+  .cb-head{display:flex;align-items:center;justify-content:space-between;background:#141D33;padding:6px 12px;}
+  .cb-lang{font-family:var(--mono);font-size:11px;color:var(--code-dim);letter-spacing:.06em;}
+  .cb-copy{font-family:var(--mono);font-size:11px;letter-spacing:.05em;border:none;background:transparent;color:var(--code-dim);cursor:pointer;padding:2px 6px;border-radius:5px;}
+  .cb-copy:hover{background:#212D4B;color:#fff;}
+  .cb-copy.done{color:#6FE0A6;}
+  pre{margin:0;background:var(--code-bg);color:var(--code-ink);font-family:var(--mono);font-size:12.5px;line-height:1.7;padding:13px 15px;overflow-x:auto;}
+  pre.ctx{color:var(--code-dim);}
+  pre.add{border-left:4px solid var(--code-add);}
+  pre.shell{border-left:4px solid var(--code-dim);}
+  pre .cm{color:var(--code-cm);}
+  pre .mark{color:var(--code-add);font-weight:700;}
+
+  /* 表 */
+  .tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:6px 14px;margin:12px 0;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.7;}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  th{font-family:var(--display);font-size:12.5px;color:var(--muted);font-weight:700;border-bottom:2px solid var(--line);}
+
+  /* 注記 */
+  .note{margin:16px 0;background:color-mix(in srgb,var(--sp) 7%,var(--panel));border:1px solid color-mix(in srgb,var(--sp) 26%,var(--line));border-radius:10px;padding:12px 15px;font-size:13.5px;}
+  .note b{color:var(--sp);}
+  section ul{padding-left:1.4em;font-size:14.5px;}
+  section li{margin:.35em 0;}
+  .check{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 24px 14px 44px;}
+  .check li{list-style:none;position:relative;}
+  .check li::before{content:"✓";color:var(--sp);font-weight:700;position:absolute;left:-1.3em;}
+
+  .foot{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);}
+  a{color:var(--primary);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--primary) 35%,transparent);}
+  a:hover{border-bottom-color:var(--primary);}
+  .toc a{border-bottom:none;}
+  :focus-visible{outline:2.5px solid var(--sp);outline-offset:2px;border-radius:4px;}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;}}
+  @media (max-width:560px){.wrap{padding:40px 16px 70px;}.edit-head,.edit-body{padding-left:16px;padding-right:16px;}.filechip{margin-left:0;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">環境構築 · OpenGL エフェクト</p>
+  <h1>キラキラエフェクトを<br>OpenGL に組み込む</h1>
+  <p class="lede">Blenderで作られた明滅エフェクト(<span class="mono">scale = fract(random + frame/20) × 0.3</span>)を、07.cppのAR空間内に再現する。配布アセット2点を配置し、07.cppに5箇所コードを足すだけで完了する。<b>Blenderは不要。</b></p>
+
+  <nav class="toc">
+    <a href="#s0">全体像</a>
+    <a href="#s1">01 配置</a>
+    <a href="#s2">02 組み込み</a>
+    <a href="#s3">03 光の滲み(任意)</a>
+    <a href="#s4">確認</a>
+    <a href="#s5">調整</a>
+    <a href="#s6">トラブル</a>
+    <a href="#s7">発展</a>
+    <a href="#s8">付録</a>
+    <a href="index.html">← 資料一覧</a>
+  </nav>
+
+  <div class="card spine">
+    <div class="card-body">
+      <h3>必要なもの・作業の全体</h3>
+      <p class="sub">対象は DXS サンドボックスの <code>07_cam_PnP_VR.cpp</code></p>
+      <ul class="pts">
+        <li>必要物: 配布ZIP(sparkle_assets.zip)</li>
+        <li>Step 1: ファイル配置(2点)</li>
+        <li>Step 2: 07_cam_PnP_VR.cpp(5箇所)</li>
+        <li>Step 3(任意): 光の滲み・多段縮小ブルーム(4箇所)</li>
+        <li>追加ライブラリ: なし(json.hpp・glm.cpp既存流用)</li>
+      </ul>
+    </div>
+  </div>
+
+
+<!-- ============================================================ -->
+<section>
+  <div class="part" id="s0"><span class="no">OVERVIEW</span><h2>仕組みとデータの流れ</h2><span class="rule"></span></div>
+  <div class="flow">
+    <div class="node"><b>配布ZIP</b><small><span class="mono">sparkle.obj</span> 光点1個分の形状(614頂点)<br><span class="mono">sparkle_points.json</span> 27点の配置+明滅位相</small></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>Step 1: 配置</b><small>DXSフォルダの <span class="mono">common_data/</span> 以下へコピー</small></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>Step 2: 07.cpp編集</b><small>読み込み・ディスプレイリスト化・明滅計算・FBOレイヤ内で加算描画</small></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>実行</b><small>AR空間内で27個の光点が明滅</small></div>
+  </div>
+  <p>元エフェクトはBlenderのジオメトリノード製で、実体は「立方体表面の27点に、球+光芒4本の形状を置き、各点がランダム位相のノコギリ波(20フレーム周期/24fps)で成長→消滅を繰り返す」というもの。<b>動きはC++側で同じ数式を計算して再現</b>するため、アニメーションデータのベイクは不要で、完全にループする。座標系はBlender・07.cppともZ-upなので軸変換もない。</p>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <div class="part" id="s1"><span class="no">STEP 1</span><h2>配布ファイルの配置</h2><span class="rule"></span></div>
+  <p>受け取った <code>sparkle_assets.zip</code> を展開し、DXSプロジェクト(<span class="mono">DXS_mac_vscode_distribution</span> フォルダ一式)の以下の場所へコピーする。</p>
+  <div class="tablewrap">
+  <table>
+    <tr><th>ファイル</th><th>配置先(DXS_mac_vscode_distribution 内)</th><th>内容</th></tr>
+    <tr><td><code>sparkle.obj</code></td><td><code>common_data/CG_objects/</code></td><td>光点1個分のメッシュ(CH47.obj等と同じ場所)</td></tr>
+    <tr><td><code>sparkle_points.json</code></td><td><code>common_data/</code></td><td>27点の座標・位相・明滅パラメータ</td></tr>
+  </table>
+  </div>
+  <span class="label">コマンド例(展開したフォルダとDXSフォルダの場所は各自の環境に読み替え)</span>
+  <figure class="codebox"><pre class="shell">cd DXS_mac_vscode_distribution
+cp &lt;ダウンロード先&gt;/sparkle_assets/sparkle.obj          common_data/CG_objects/
+cp &lt;ダウンロード先&gt;/sparkle_assets/sparkle_points.json  common_data/</pre></figure>
+  <p class="where">07.cppは実行時に <code>../common_data/...</code> の相対パスで読む(既存のCH47.objと同じ流儀)。ビルド済みの07が起動してCH47が表示できている環境なら、この配置だけでパスは通る。</p>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <div class="part" id="s2"><span class="no">STEP 2</span><h2>07_cam_PnP_VR.cpp への組み込み</h2><span class="rule"></span></div>
+  <p>対象: <code>DX_studies/DX_studies/07_cam_PnP_VR.cpp</code>。編集は5箇所。<b>2-A〜2-C が新規コード</b>(グローバル・読み込み・描画)、<b>2-D/2-E は呼び出しの1行ずつ</b>。行番号は目安なので、各編集の「目印となる既存コード」で位置を確認すること。追加includeは不要(<span class="mono">json.hpp / fstream</span> はinclude済み。<span class="mono">fmodf</span> が未解決になる場合のみ <span class="mono">&lt;cmath&gt;</span> を足す)。</p>
+
+  <!-- 2-A -->
+  <div class="edit">
+    <div class="edit-head">
+      <span class="badge">編集 2-A</span>
+      <h3>グローバル定義を追加</h3>
+      <span class="filechip">07_cam_PnP_VR.cpp : 53行目付近</span>
+    </div>
+    <div class="edit-body">
+      <p class="where"><b>場所:</b> 無名namespace内、<code>const double aruco_marker_size=18.8;</code> の直後。</p>
+      <span class="label">目印(既存コード)</span>
+      <figure class="codebox"><pre class="ctx">const double aruco_marker_size=18.8;
+<span class="mark">▼ この直後に追加</span></pre></figure>
+      <span class="label">追加するコード</span>
+      <figure class="codebox"><pre class="add"><span class="cm">// --- キラキラエフェクト: Blenderジオメトリノードの明滅を再現 --------------------</span>
+<span class="cm">// 各点のスケール = fract(phase + t*fps/period) * scaleMax (Blenderのドライバーと同一式)</span>
+struct SparklePoint { cv::Point3f pos; float phase; };
+std::vector&lt;SparklePoint&gt; sparkle_points;   <span class="cm">// 27点の配置(Blender座標Z-up)と位相</span>
+GLMmodel* sparkle_model = nullptr;
+GLuint    sparkle_list  = 0;                <span class="cm">// ディスプレイリスト(27回/フレーム描くため)</span>
+float sparkle_fps=24.0f, sparkle_period=20.0f, sparkle_scale_max=0.3f; <span class="cm">// JSONが上書き</span>
+<span class="cm">// Blenderの±1キューブ→この世界の単位への倍率。ArUcoマーカー実寸18.8・lego=8の世界なので</span>
+<span class="cm">// 20で一辺40相当。見た目に合わせて調整してよい。</span>
+const double SPARKLE_WORLD_SCALE = 20.0;
+<span class="cm">// まずはワールド固定位置で動作検証。ArUcoマーカー追従へは後で差し替え可(末尾の発展参照)。</span>
+const cv::Point3f SPARKLE_ANCHOR(0.0f, 0.0f, 30.0f);</pre></figure>
+      <div class="note"><b>既存の models[] には追加しないこと。</b> <span class="mono">GLMmodel* models[]{}</span> はサイズ0配列で、models[0]/models[1] への代入は既に未定義動作になっている。今回のコードは独立変数で持ち、この地雷を踏み増やさない。</div>
+    </div>
+  </div>
+
+  <!-- 2-B -->
+  <div class="edit">
+    <div class="edit-head">
+      <span class="badge">編集 2-B</span>
+      <h3>読み込み関数 load_sparkles() を追加</h3>
+      <span class="filechip">07_cam_PnP_VR.cpp : 97行目付近</span>
+    </div>
+    <div class="edit-body">
+      <p class="where"><b>場所:</b> <code>round_str()</code> 関数の閉じ括弧の直後(<code>void draw_environment()</code> の前)。</p>
+      <span class="label">追加するコード</span>
+      <figure class="codebox"><pre class="add"><span class="cm">// sparkle_points.json と sparkle.obj を読み込み、ディスプレイリストを構築する。</span>
+<span class="cm">// GLコンテキストが必要なので、main7 の app_gl.init() より後で呼ぶこと(編集2-E)。</span>
+void load_sparkles(){
+    std::ifstream f("../common_data/sparkle_points.json");
+    if(!f){ std::cerr &lt;&lt; "sparkle_points.json not found" &lt;&lt; std::endl; return; }
+    nlohmann::json j; f &gt;&gt; j;
+    sparkle_fps       = j["fps"].get&lt;float&gt;();
+    sparkle_period    = j["periodFrames"].get&lt;float&gt;();
+    sparkle_scale_max = j["scaleMax"].get&lt;float&gt;();
+    for(const auto&amp; p : j["points"]){
+        SparklePoint sp;
+        sp.pos = cv::Point3f(p["posZup"][0].get&lt;float&gt;(),
+                             p["posZup"][1].get&lt;float&gt;(),
+                             p["posZup"][2].get&lt;float&gt;());
+        sp.phase = p["phase"].get&lt;float&gt;();
+        sparkle_points.push_back(sp);
+    }
+
+    <span class="cm">// 注: 既存の loadOBJ() は使わない。内部で glmUnitize + Z軸90°回転が入り、</span>
+    <span class="cm">// Blenderで決めた実寸(光芒±1.56)と向きが失われるため、glmReadOBJ で生のまま読む。</span>
+    <span class="cm">// 発光体としてライティング無しで描くので法線計算も不要。</span>
+    sparkle_model = glmReadOBJ((char*)"../common_data/CG_objects/sparkle.obj");
+    if(!sparkle_model){ std::cerr &lt;&lt; "sparkle.obj not found" &lt;&lt; std::endl; return; }
+    sparkle_list = glGenLists(1);
+    glNewList(sparkle_list, GL_COMPILE);
+    glmDraw(sparkle_model, GLM_NONE);   <span class="cm">// 頂点のみ描画(色はglColorで与える)</span>
+    glEndList();
+}</pre></figure>
+    </div>
+  </div>
+
+  <!-- 2-C -->
+  <div class="edit">
+    <div class="edit-head">
+      <span class="badge">編集 2-C</span>
+      <h3>描画関数 draw_sparkles() を追加</h3>
+      <span class="filechip">07_cam_PnP_VR.cpp : 288行目付近</span>
+    </div>
+    <div class="edit-body">
+      <p class="where"><b>場所:</b> <code>draw_CGmodels_aruco()</code> 関数の閉じ括弧の直後(<code>void draw_simplecg()</code> の前)。</p>
+      <span class="label">追加するコード</span>
+      <figure class="codebox"><pre class="add"><span class="cm">// キラキラ描画。投影設定済みの FBO_contents() 内から呼ぶ(編集2-D)。</span>
+<span class="cm">// 加算ブレンド+深度書き込みOFFで「重なるほど明るい」発光表現にする。</span>
+void draw_sparkles(){
+    if(sparkle_list==0 || sparkle_points.empty()) return;
+    float t = glutGet(GLUT_ELAPSED_TIME)/1000.0f;
+    float cycles = t * sparkle_fps / sparkle_period;   <span class="cm">// Blenderの frame/20 と等価</span>
+
+    glPushAttrib(GL_ENABLE_BIT | GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_CURRENT_BIT);
+    glDisable(GL_LIGHTING);
+    glDisable(GL_TEXTURE_2D);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE);   <span class="cm">// 加算合成</span>
+    glDepthMask(GL_FALSE);               <span class="cm">// 深度は読むが書かない(発光体同士を透過)</span>
+    glColor4f(0.95f, 1.0f, 0.38f, 1.0f); <span class="cm">// Blenderの放射マテリアルの色(黄緑)</span>
+
+    glPushMatrix();
+    glTranslated(SPARKLE_ANCHOR.x, SPARKLE_ANCHOR.y, SPARKLE_ANCHOR.z);
+    for(const auto&amp; sp : sparkle_points){
+        <span class="cm">// Blenderと同一式: fract(phase + cycles) * scaleMax</span>
+        float s = fmodf(sp.phase + cycles, 1.0f) * sparkle_scale_max;
+        glPushMatrix();
+        glTranslated(sp.pos.x*SPARKLE_WORLD_SCALE,
+                     sp.pos.y*SPARKLE_WORLD_SCALE,
+                     sp.pos.z*SPARKLE_WORLD_SCALE);
+        glScaled(s*SPARKLE_WORLD_SCALE, s*SPARKLE_WORLD_SCALE, s*SPARKLE_WORLD_SCALE);
+        glCallList(sparkle_list);
+        glPopMatrix();
+    }
+    glPopMatrix();
+
+    glDepthMask(GL_TRUE);   <span class="cm">// 状態リーク防止(このコードベースで既出の事故パターン)</span>
+    glPopAttrib();
+}</pre></figure>
+    </div>
+  </div>
+
+  <!-- 2-D -->
+  <div class="edit">
+    <div class="edit-head">
+      <span class="badge">編集 2-D</span>
+      <h3>FBO_contents() から呼び出す</h3>
+      <span class="filechip">07_cam_PnP_VR.cpp : 346行目付近</span>
+    </div>
+    <div class="edit-body">
+      <p class="where"><b>場所:</b> <code>FBO_contents()</code> 関数末尾、既存の2つの描画呼び出しの直後に1行追加。ここに置くことで視点1/視点2の切替・FBO合成・ビューポート整合がすべて既存機構に乗る。</p>
+      <span class="label">変更後(既存2行+追加1行)</span>
+      <figure class="codebox"><pre class="ctx">    draw_CGmodels();      <span class="cm">// 1個目のtgt(色追跡): z=0交点に models[0]</span>
+    draw_CGmodels_aruco();<span class="cm">// 2個目のtgt(ArUco): IDごとの位置・姿勢に対応モデル</span>
+<span class="mark">    draw_sparkles();      // キラキラエフェクト(追加)</span></pre></figure>
+    </div>
+  </div>
+
+  <!-- 2-E -->
+  <div class="edit">
+    <div class="edit-head">
+      <span class="badge">編集 2-E</span>
+      <h3>main7() で読み込みを実行</h3>
+      <span class="filechip">07_cam_PnP_VR.cpp : 851行目付近</span>
+    </div>
+    <div class="edit-body">
+      <p class="where"><b>場所:</b> <code>main7()</code> 内、wall.obj の読み込みブロックの直後(ライト設定 <code>GLfloat light_pos[]</code> の前)。<code>app_gl.init()</code> より後であることが必須(ディスプレイリスト構築にGLコンテキストが要るため)。</p>
+      <span class="label">目印(既存コード)</span>
+      <figure class="codebox"><pre class="ctx">    loadOBJ(models[1],"../common_data/CG_objects/wall.obj");
+    glmScale(models[1],40.1);
+    glmTranslateModel(models[1], 0.0f, 0.0f, 40.1/2.0);
+    Vec3 size=getBoundingBoxSize(models[1]);
+<span class="mark">▼ この直後に追加</span></pre></figure>
+      <span class="label">追加するコード</span>
+      <figure class="codebox"><pre class="add">    load_sparkles();   <span class="cm">// キラキラ: JSON+OBJ読み込み+ディスプレイリスト構築</span></pre></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <div class="part" id="s3"><span class="no">STEP 3</span><h2>光の滲み(多段縮小ブルーム) — 任意</h2><span class="rule"></span></div>
+  <p>Step 2まででBlenderと同じ明滅は再現できるが、「ネオンサインのように光が滲む」印象はブルーム(ポストエフェクト)によるもの。ここでは<b>シェーダーを書かずに</b>、既存の <span class="mono">FBO / CreateFBO / EndFBO</span> だけで本物のぼかしを作る。編集は4箇所、すべて07.cpp内で完結し <span class="mono">common_functions</span> は変更しない。Step 2完了が前提。</p>
+  <div class="note"><b>旧版(円周タップ方式)からの改訂。</b> 以前のSTEP 3は「テクスチャを円周8方向に14pxずらして重ねる」方式だったが、細い光芒に対してコピー同士が重ならず、花火のように離散して見える欠陥があった。旧版を実装済みの場合は<b>編集3-Aと3-Cの2箇所を差し替えるだけ</b>(3-Bの <span class="mono">draw_glow_tap()</span> と3-Dの呼び出しはそのまま使う)。</div>
+  <p><b>原理:</b> ぼかしの正体を「ずらしコピー」ではなく「バイリニア再サンプルの繰り返し」にする。スパークルを1/2解像度FBOに描き、そのテクスチャを1/4へ、さらに1/8→1/16へと順に描き写す。<span class="mono">GL_LINEAR</span> 補間を通すたびに画像は確実に滑らかへ低域通過され、深い段ほど広い裾野を持つ。最後に各段を重み付きで画面へ加算合成すると、<b>芯が強く裾が長く伸びる、ネオン特有の連続した滲み</b>になる(離散コピーは原理的に発生しない)。各描き写しでは±0.5ピクセルの4タップ平均も併用してさらに滑らかにする — 「ずらし」はこのサブピクセル規模で使うのが正しい使い方で、旧版の14pxは二桁大きすぎた。</p>
+
+  <!-- 3-A -->
+  <div class="edit">
+    <div class="edit-head">
+      <span class="badge">編集 3-A</span>
+      <h3>滲みのパラメータを追加</h3>
+      <span class="filechip">07_cam_PnP_VR.cpp : 編集2-Aの直後</span>
+    </div>
+    <div class="edit-body">
+      <p class="where"><b>場所:</b> 編集2-Aで追加した <code>const cv::Point3f SPARKLE_ANCHOR(...);</code> の直後。<b>旧版の <span class="mono">GLOW_DOWNSCALE / GLOW_TAPS / GLOW_RADIUS_PX / GLOW_STRENGTH</span> を実装済みの場合は、その4行を削除してこのブロックに置き換える。</b></p>
+      <span class="label">追加するコード</span>
+      <figure class="codebox"><pre class="add"><span class="cm">// --- 光の滲み(多段縮小ブルーム)のパラメータ ------------------------------------</span>
+const int   GLOW_LEVELS   = 4;      <span class="cm">// 縮小段数(1/2, 1/4, 1/8, 1/16)。増やすと裾がさらに広がる</span>
+const float GLOW_STRENGTH = 0.9f;   <span class="cm">// 滲み全体の強さ(白飛びしたら下げる)</span>
+<span class="cm">// 各段を画面へ加算する重み。要素数は GLOW_LEVELS に合わせること。</span>
+<span class="cm">// 先頭=浅い段(芯のにじみ)、末尾=深い段(広く淡い裾)。末尾を上げるとネオンの裾が伸びる</span>
+const float GLOW_WEIGHTS[GLOW_LEVELS] = {0.10f, 0.20f, 0.35f, 0.50f};</pre></figure>
+    </div>
+  </div>
+
+  <!-- 3-B -->
+  <div class="edit">
+    <div class="edit-head">
+      <span class="badge">編集 3-B</span>
+      <h3>合成ヘルパー draw_glow_tap() を追加</h3>
+      <span class="filechip">07_cam_PnP_VR.cpp : FBO_layer() の直後</span>
+    </div>
+    <div class="edit-body">
+      <p class="where"><b>場所:</b> <code>FBO_layer()</code> 関数の閉じ括弧の直後(<code>void occulusion_viewer()</code> の前)。既存 <span class="mono">DrawFBO_Additive</span> のオフセット+減光版だが、共通関数側は触らず07.cpp内にローカル定義する。<b>旧版STEP 3を実装済みの場合、この関数は変更なし(そのまま流用)。</b></p>
+      <span class="label">追加するコード</span>
+      <figure class="codebox"><pre class="add"><span class="cm">// FBOテクスチャを全画面クアッドで1回描く(NDCオフセット+減光付き)。</span>
+<span class="cm">// ブレンド設定・深度無効化・GL_TEXTURE_2D有効化は呼び出し側(3-C)で済ませておく。</span>
+void draw_glow_tap(const FBO&amp; fbo, float dx, float dy, float alpha){
+    glMatrixMode(GL_PROJECTION); glPushMatrix(); glLoadIdentity();
+    glOrtho(-1, 1, -1, 1, -1, 1);
+    glMatrixMode(GL_MODELVIEW);  glPushMatrix(); glLoadIdentity();
+
+    glBindTexture(GL_TEXTURE_2D, fbo.colorTex);
+    glColor4f(1.0f, 1.0f, 1.0f, alpha);  <span class="cm">// 既定のGL_MODULATEでテクスチャに掛かる</span>
+    glBegin(GL_QUADS);
+    glTexCoord2f(0,0); glVertex2f(-1+dx, -1+dy);
+    glTexCoord2f(1,0); glVertex2f( 1+dx, -1+dy);
+    glTexCoord2f(1,1); glVertex2f( 1+dx,  1+dy);
+    glTexCoord2f(0,1); glVertex2f(-1+dx,  1+dy);
+    glEnd();
+
+    glPopMatrix();  <span class="cm">// modelview</span>
+    glMatrixMode(GL_PROJECTION); glPopMatrix();
+    glMatrixMode(GL_MODELVIEW);
+}</pre></figure>
+    </div>
+  </div>
+
+  <!-- 3-C -->
+  <div class="edit">
+    <div class="edit-head">
+      <span class="badge">編集 3-C</span>
+      <h3>滲みレイヤ sparkle_glow_layer() を追加</h3>
+      <span class="filechip">07_cam_PnP_VR.cpp : 編集3-Bの直後</span>
+    </div>
+    <div class="edit-body">
+      <p class="where"><b>場所:</b> 編集3-Bで追加した <code>draw_glow_tap()</code> の直後。<b>旧版の <span class="mono">sparkle_glow_layer()</span> を実装済みの場合は、関数全体をこのコードで置き換える。</b></p>
+      <span class="label">追加するコード(旧版がある場合は丸ごと差し替え)</span>
+      <figure class="codebox"><pre class="add"><span class="cm">// 光の滲みレイヤ(多段縮小ブルーム)。</span>
+<span class="cm">// パス1: スパークルのみを1/2解像度FBOへ描く。</span>
+<span class="cm">// パス2: 1/2→1/4→1/8→1/16 と、バイリニア補間で順に描き写す。再サンプルを通す</span>
+<span class="cm">//        たびに画像は滑らかにぼけ、深い段ほど広い裾野を持つ。±0.5ピクセルの</span>
+<span class="cm">//        4タップ平均で各描き写しをさらに滑らかにする。</span>
+<span class="cm">// パス3: 各段を重み付きで画面へ加算合成(浅い段=芯の輝き、深い段=広く淡い裾)。</span>
+void sparkle_glow_layer(){
+    if(sparkle_list==0 || sparkle_points.empty()) return;
+    int ww=glutGet(GLUT_WINDOW_WIDTH), wh=glutGet(GLUT_WINDOW_HEIGHT);
+    if(ww&lt;=0 || wh&lt;=0) return;
+
+    FBO level[GLOW_LEVELS];   <span class="cm">// level[0]=1/2, [1]=1/4, [2]=1/8, [3]=1/16</span>
+
+    <span class="cm">// --- パス1: スパークルのみを 1/2 解像度FBOへ ---</span>
+    CreateFBO(level[0], ww/2, wh/2);
+    glClearColor(0,0,0,0);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    bool ready=true;
+    if(app_gl.viewmode2){   <span class="cm">// FBO_contents() と同じ視点分岐</span>
+        if(!camera.im_ori.empty() &amp;&amp; cameraData.size()&gt;=2
+           &amp;&amp; !camera.rvec.empty() &amp;&amp; !camera.tvec.empty()){
+            viewsetting2();
+        }else ready=false;
+    }else{
+        viewsetting();
+    }
+    if(ready){
+        <span class="cm">// viewsetting系はウィンドウ基準のビューポートを設定するので、実際に</span>
+        <span class="cm">// 設定された値を読み取り、1/2解像度FBOに合わせてスケールし直す。</span>
+        GLint vp[4]; glGetIntegerv(GL_VIEWPORT, vp);
+        glViewport(vp[0]/2, vp[1]/2, vp[2]/2, vp[3]/2);
+        draw_sparkles();
+    }
+    EndFBO();
+
+    glPushAttrib(GL_ENABLE_BIT | GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_CURRENT_BIT);
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_LIGHTING);
+    glEnable(GL_TEXTURE_2D);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE);   <span class="cm">// 加算合成(パス2の平均化とパス3の両方で使う)</span>
+    glClearColor(0,0,0,0);
+
+    <span class="cm">// --- パス2: 縮小チェーン。前段のテクスチャを半分の解像度へ描き写す ---</span>
+    for(int i=1; i&lt;GLOW_LEVELS; i++){
+        int dw=ww&gt;&gt;(i+1), dh=wh&gt;&gt;(i+1);   <span class="cm">// 1/4, 1/8, 1/16</span>
+        if(dw&lt;1) dw=1;
+        if(dh&lt;1) dh=1;
+        CreateFBO(level[i], dw, dh);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        glViewport(0, 0, dw, dh);
+        <span class="cm">// ±0.5ピクセルの4タップ平均。「ずらし」はこのサブピクセル規模で使うのが正解</span>
+        float ox=1.0f/dw, oy=1.0f/dh;     <span class="cm">// NDCでの0.5ピクセル分</span>
+        draw_glow_tap(level[i-1], -ox, -oy, 0.25f);
+        draw_glow_tap(level[i-1],  ox, -oy, 0.25f);
+        draw_glow_tap(level[i-1], -ox,  oy, 0.25f);
+        draw_glow_tap(level[i-1],  ox,  oy, 0.25f);
+        EndFBO();
+    }
+
+    <span class="cm">// --- パス3: 各段を重み付きで画面へ加算合成 ---</span>
+    glViewport(0, 0, ww, wh);
+    for(int i=0; i&lt;GLOW_LEVELS; i++){
+        draw_glow_tap(level[i], 0.0f, 0.0f, GLOW_STRENGTH*GLOW_WEIGHTS[i]);
+    }
+
+    glPopAttrib();
+    for(int i=0; i&lt;GLOW_LEVELS; i++) DeleteFBO(level[i]);
+}</pre></figure>
+      <p class="where">旧版で使っていた <span class="mono">cosf / sinf</span> は不要になった(<span class="mono">&lt;cmath&gt;</span> を足していた場合、fmodfが使うのでそのまま残してよい)。</p>
+    </div>
+  </div>
+
+  <!-- 3-D -->
+  <div class="edit">
+    <div class="edit-head">
+      <span class="badge">編集 3-D</span>
+      <h3>myDisplay_7() から呼び出す</h3>
+      <span class="filechip">07_cam_PnP_VR.cpp : 452行目付近</span>
+    </div>
+    <div class="edit-body">
+      <p class="where"><b>場所:</b> <code>myDisplay_7()</code> 末尾、<code>FBO_layer();</code> の直後に1行追加。CGレイヤ(シャープなスパークル込み)を合成した上に滲みを重ねる順序になる。<b>旧版STEP 3を実装済みの場合、この行は変更なし。</b></p>
+      <span class="label">変更後(既存1行+追加1行)</span>
+      <figure class="codebox"><pre class="ctx">   FBO_layer();
+<span class="mark">   sparkle_glow_layer();   // 光の滲み(追加)</span></pre></figure>
+    </div>
+  </div>
+
+  <p><b>滲みの調整:</b> まず <code>GLOW_STRENGTH</code> で全体の明るさを決める。ネオンらしく裾を長く伸ばしたいときは <code>GLOW_WEIGHTS</code> の末尾(深い段)を上げる。逆に芯の周りだけキリッと光らせたいなら先頭側を上げて末尾を下げる。さらに広い滲みが欲しければ <code>GLOW_LEVELS</code> を5にして <code>GLOW_WEIGHTS</code> に5個目の重みを足す(1/32解像度の段が加わる)。</p>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <div class="part" id="s4"><span class="no">CHECK</span><h2>ビルドと動作確認</h2><span class="rule"></span></div>
+  <p>従来どおりビルド・実行し、以下を確認する。実行時カレントディレクトリは起動ログの <span class="mono">Current path:</span> で確認できる — CH47.obj が読めていればsparkle系の相対パスも同じ基準で解決される。</p>
+  <ul class="check">
+    <li>起動時に <span class="mono">sparkle_points.json not found</span> / <span class="mono">sparkle.obj not found</span> が<b>出ていない</b></li>
+    <li>視点1(初期視点)で、原点上空 <span class="mono">(0, 0, 30)</span> 付近に黄緑の光点群が見える</li>
+    <li>各光点が約0.83秒周期・バラバラの位相で「成長して消える」を繰り返す(Blender再生と同じ明滅)</li>
+    <li><span class="mono">v</span> キーで視点2(カメラ視点)に切り替えても、AR空間の同じ場所に定位している</li>
+    <li>(Step 3適用時)光点の周囲に連続的に減衰する滑らかなハロが乗っている(分身状のコピーや火花状の離散が<b>ない</b>)。視点1/視点2どちらでも光点本体とズレていない</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <div class="part" id="s5"><span class="no">TUNING</span><h2>パラメータ早見表</h2><span class="rule"></span></div>
+  <div class="tablewrap">
+  <table>
+    <tr><th>変えたいこと</th><th>触る場所</th><th>備考</th></tr>
+    <tr><td>全体の大きさ</td><td><code>SPARKLE_WORLD_SCALE</code>(編集2-A)</td><td>20で群れ全体が±20、光点最大長 約9.4ユニット</td></tr>
+    <tr><td>表示位置</td><td><code>SPARKLE_ANCHOR</code>(編集2-A)</td><td>ワールド座標。z=0がチェスボード平面</td></tr>
+    <tr><td>明滅の速さ</td><td>JSONの <span class="mono">periodFrames</span>(テキストエディタで編集可)</td><td>大きいほど遅い。元は20(Blenderのドライバー <span class="mono">frame/20</span> に対応)</td></tr>
+    <tr><td>色・強さ</td><td><code>glColor4f</code>(編集2-C)</td><td>第4引数を下げると加算の蓄積が弱まり控えめになる</td></tr>
+    <tr><td>滲みの強さ・広がり</td><td><code>GLOW_STRENGTH</code> / <code>GLOW_WEIGHTS</code>(編集3-A)</td><td>裾の長さは <code>GLOW_WEIGHTS</code> 末尾と <code>GLOW_LEVELS</code>(段数)で決まる</td></tr>
+    <tr><td>光点の数・分布・形状</td><td>配布元でBlenderから再生成(下の付録参照)</td><td>JSONとOBJを差し替えるだけで反映される</td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <div class="part" id="s6"><span class="no">TROUBLE</span><h2>トラブルシューティング</h2><span class="rule"></span></div>
+  <div class="tablewrap">
+  <table>
+    <tr><th>症状</th><th>原因と対処</th></tr>
+    <tr><td>何も表示されない(エラーなし)</td><td>①アンカーが視界外 → まず <code>SPARKLE_ANCHOR</code> を原点付近に。②FBO合成でアルファが0 → 編集2-Cの <code>glColor4f</code> の第4引数が1.0か確認。それでも消える場合は <code>FBO_layer()</code> の合成が透過合成のため、<code>glBlendFunc(GL_ONE, GL_ONE)</code>(編集2-C)に変えて純加算にする</td></tr>
+    <tr><td><span class="mono">not found</span> と出る</td><td>実行時カレントディレクトリ基準の <code>../common_data/</code> にファイルがない。起動ログの <span class="mono">Current path:</span> を確認し、Step 1の配置先を合わせる</td></tr>
+    <tr><td><span class="mono">fmodf</span> が未宣言</td><td>ファイル先頭のinclude群に <code>#include &lt;cmath&gt;</code> を追加</td></tr>
+    <tr><td>ビルドエラー: <span class="mono">nlohmann</span> 不明</td><td><code>#include &lt;json.hpp&gt;</code>(11行目)が残っているか確認。common_functions がインクルードパスに必要</td></tr>
+    <tr><td>光点が巨大/極小</td><td><code>loadOBJ()</code> で読んでいないか確認(unitizeで実寸が壊れる)。必ず <code>glmReadOBJ()</code> を使う(編集2-B)</td></tr>
+    <tr><td>実行時にJSONパースで例外/明滅しない</td><td>JSONに <span class="mono">posZup</span>/<span class="mono">phase</span> キーがあるか確認。無い場合は古い版なので配布元に最新の <span class="mono">sparkle_assets.zip</span> を依頼</td></tr>
+    <tr><td>他のCGの描画が変になった</td><td>ブレンド/深度マスクの状態リーク。編集2-Cの <code>glPushAttrib</code>〜<code>glPopAttrib</code> と <code>glDepthMask(GL_TRUE)</code> が揃っているか確認</td></tr>
+    <tr><td>滲みが花火のように離散して見える</td><td>旧版(円周タップ方式)の症状。編集3-Aと3-Cを本ページの多段縮小ブルーム版に差し替える</td></tr>
+    <tr><td>画面全体が白っぽく飛ぶ</td><td>加算の蓄積過多。<code>GLOW_STRENGTH</code> を下げるか <code>GLOW_WEIGHTS</code> 全体を薄くする。背景ごと明るくなる場合はパス1で <code>draw_sparkles()</code> 以外を描いていないか確認(滲ませるのはスパークルのみ)</td></tr>
+    <tr><td>ハロがブロック状/輪郭がカクつく</td><td>深い段の解像度不足が見えている。<code>GLOW_LEVELS</code> を3に減らすか、<code>GLOW_WEIGHTS</code> 末尾を下げて浅い段の比重を上げる(編集3-A)</td></tr>
+    <tr><td>ハロが光点とズレる</td><td>パス1のビューポート縮小が効いていない。編集3-Cの <code>glGetIntegerv(GL_VIEWPORT)</code> → <code>glViewport(.../2)</code> の順序を確認(viewsetting系の呼び出しより後であること)</td></tr>
+    <tr><td>滲みがほとんど見えない</td><td>パス2のチェーンが機能していない可能性。各縮小FBOの描き写しが4タップとも実行されているか、<code>draw_glow_tap</code> のalphaが0.25になっているか確認。単純に薄い場合は <code>GLOW_WEIGHTS</code> を全体的に上げる</td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <div class="part" id="s7"><span class="no">NEXT</span><h2>この後の発展(参考)</h2><span class="rule"></span></div>
+  <ul>
+    <li><b>ArUcoマーカー追従:</b> 編集2-Cの <code>glTranslated(SPARKLE_ANCHOR...)</code> を、<code>draw_CGmodels_aruco()</code> と同じ <span class="mono">aruco_poses[id]</span> の平行移動+回転に置き換えるだけ。マーカーをかざした場所がキラキラする(Step 3の滲みは <code>draw_sparkles()</code> を参照しているのでそのまま追従する)</li>
+    <li><b>滲みの最高品質化(GLSL導入):</b> さらに上を目指すなら、1/4解像度の段に分離ガウシアン(横パス→縦パス)のフラグメントシェーダーを掛けるのが正攻法。macOSの互換プロファイルでもGLSL 1.20が使える。ただしシェーダーのコンパイル・エラー処理機構をこの教材コードに初めて持ち込むことになるため、多段縮小ブルームで不満が出た場合の選択肢</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <div class="part" id="s8"><span class="no">APPENDIX</span><h2>アセットの再生成(Blenderがある環境向け)</h2><span class="rule"></span></div>
+  <p>配布した <span class="mono">sparkle.obj / sparkle_points.json</span> は、元の <span class="mono">キラキラ２.blend</span> からスクリプトで自動生成したもの。エフェクトの密度・形状・速さをBlender側で変えた場合は、以下で再生成して配布し直す(外部PC側の作業はStep 1の上書きコピーのみ)。</p>
+  <figure class="codebox"><pre class="shell"><span class="cm"># Blender 4.x が必要。blendファイルとスクリプトを同じフォルダに置いて実行</span>
+blender -b キラキラ２.blend -P export_sparkle_for_unity.py
+<span class="cm"># → unity_export/ に sparkle.obj と sparkle_points.json が出力される</span></pre></figure>
+  <p class="where">スクリプトはノードツリーから形状・27点の座標・位相・明滅パラメータを自動抽出するので、Blender側の変更は再実行だけで反映される。</p>
+</section>
+
+  <p class="foot">
+    環境構築の資料の1つです。他の資料へは <a href="index.html">資料一覧</a> から移動できます。
+  </p>
+
+</div>
+
+<script>
+  // 既存の figure.codebox を公開側の .cb(言語ラベル+COPY)に包む
+  document.querySelectorAll('figure.codebox').forEach(function(fig){
+    var pre = fig.querySelector('pre'); if(!pre) return;
+    var kind = pre.classList.contains('shell') ? 'bash'
+             : pre.classList.contains('add') ? 'C++ · 追加するコード'
+             : 'C++ · 既存コード(目印)';
+    var cb = document.createElement('div'); cb.className = 'cb';
+    var head = document.createElement('div'); head.className = 'cb-head';
+    var lang = document.createElement('span'); lang.className = 'cb-lang'; lang.textContent = kind;
+    head.appendChild(lang);
+    if(!pre.classList.contains('ctx')){
+      var btn = document.createElement('button'); btn.className = 'cb-copy'; btn.textContent = 'COPY';
+      btn.addEventListener('click', function(){
+        navigator.clipboard.writeText(pre.innerText).then(function(){
+          btn.textContent = 'COPIED'; btn.classList.add('done');
+          setTimeout(function(){ btn.textContent = 'COPY'; btn.classList.remove('done'); }, 1400);
+        });
+      });
+      head.appendChild(btn);
+    }
+    fig.insertBefore(cb, pre); cb.appendChild(head); cb.appendChild(pre);
+  });
+</script>
+
+</body>
+</html>
