@@ -16,6 +16,7 @@ GitHub Pages で公開中（`main` ブランチのルートから配信、`index
 | `setup-vscode-ai.html` | SETUP | VS Code 導入・AI連携、Python / C++ の言語環境 |
 | `rstudio-setup.html` | SETUP | RStudio 導入・AI連携 |
 | `rstudio-visualization-sample.html` | 別紙 | 可視化サンプルコード(RStudio ページからのみ辿る) |
+| `setup-iot-sensing-class.html` | SETUP | IoT・画像計測：開発環境の構築手順(Mac / Windows、OpenCV 5) |
 | `setup-opencv-camera.html` | SETUP | OpenCV だけでカメラキャプチャ(最小構成) |
 | `setup-opencv-opengl.html` ほか `-cpp` / `-python` | SETUP | OpenCV + OpenGL 高速カメラ描画 |
 | `setup-sparkle-opengl.html` | SETUP | キラキラエフェクト OpenGL組み込み手順書 |
