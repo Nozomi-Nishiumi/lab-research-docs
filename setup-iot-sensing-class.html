@@ -20,7 +20,6 @@
     --win:#1E6FD0;
     --ok:#1E7D5A;
     --copilot:#7A5CF0;
-    --cline:#E07B34;
     --code-bg:#0E1526;
     --code-ink:#D9E2F1;
     --code-dim:#7A88A8;
@@ -89,7 +88,6 @@
   .toolhead .tsub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;}
   .free-tag{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:3px 11px;white-space:nowrap;background:color-mix(in srgb,var(--accent) 8%,transparent);}
   .tool[data-t="copilot"]{--accent:var(--copilot);}
-  .tool[data-t="cline"]{--accent:var(--cline);}
   @media (max-width:560px){.toolhead{flex-wrap:wrap;}.free-tag{order:3;margin-left:54px;}}
   .shot{margin:12px 0 6px;}
   .shot{min-width:0;}
@@ -298,8 +296,8 @@
   </div>
 
   <!-- ================= PART 4 : AI ================= -->
-  <div class="part" id="p4" style="--paccent:var(--cline)"><span class="no">PART 04</span><h2>AI 支援ツールの導入</h2><span class="rule"></span></div>
-  <p class="lede" style="margin-top:-8px">VS Code に、プログラミングを支援する AI ツールを導入します。<b>GitHub Copilot</b> は、入力中のコードの続きを提案する補完ツールです。<b>Cline</b> は、プロジェクト全体を読んで、複数ファイルの編集やコマンドの実行までを任せられるエージェントです。役割が違うため、両方を入れて使い分けることをおすすめします。どちらも無料の範囲で使えます。Copilot の利用には GitHub アカウントが必要です（Cline には不要で、AI モデルの API キーだけで動きます）。</p>
+  <div class="part" id="p4" style="--paccent:var(--copilot)"><span class="no">PART 04</span><h2>AI 支援ツールの導入</h2><span class="rule"></span></div>
+  <p class="lede" style="margin-top:-8px">VS Code に、プログラミングを支援する AI ツール <b>GitHub Copilot</b> を導入します。入力中のコードの続きを提案する補完と、チャットでの質問ができます。無料プランの範囲で使えます。利用には GitHub アカウントが必要です。</p>
 
   <article class="card tool spine" data-t="copilot">
     <div class="toolhead">
@@ -319,40 +317,14 @@
     </div>
   </article>
 
-  <article class="card tool spine" data-t="cline">
-    <div class="toolhead">
-      <span class="idx">02</span>
-      <div class="tt"><span class="name">Cline</span><span class="tsub">作業を任せられる AI エージェント。AI モデルは自分で選んで接続する</span></div>
-      <span class="free-tag">拡張機能は無料・AI モデルは別途</span>
-    </div>
-    <div class="card-body">
-      <ol class="steps">
-        <li>拡張機能「Cline」をインストールします。
-          <span class="chip"><code>ext install saoudrizwan.claude-dev</code><button data-copy="ext install saoudrizwan.claude-dev">COPY</button></span></li>
-        <li>左側のアクティビティバーに表示される Cline のアイコンを開きます。無料で使うには、次の A（推奨）または B の方法で AI モデルを設定します。</li>
-        <li><b>A) Google の Gemini API（無料枠）を使う</b>
-          <p class="chip-label"><b>① API キーを取得する</b>：<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> を開いて Google アカウントでサインインし、「Create API key」を選びます。プロジェクトを選択（または作成）すると、<span class="mono">AIza</span> で始まるキーが生成されるので、コピーします。キーは一度しか表示されないため、確実に控えてください。</p>
-          <p class="chip-label"><b>② Cline に登録する</b>：Cline のパネル右上の設定（歯車のアイコン）を開き、「API Provider」で「Google Gemini」を選びます。表示された「Gemini API Key」の欄に、①のキーを貼り付けます。</p>
-          <p class="chip-label"><b>③ モデルを選ぶ</b>：「Model」で <span class="mono">gemini-2.5-pro</span>（高性能）や <span class="mono">gemini-2.5-flash</span>（高速・軽量）などを選び、保存します。</p></li>
-        <li><b>B) 自分の PC で動く AI モデル（Ollama）を使う</b>
-          <p class="chip-label">Ollama をインストールしてモデルを起動し、「API Provider」で「Ollama」を選んで、そのモデルを指定します。通信も課金も発生しません。</p>
-          <span class="chip"><code>ollama run qwen2.5-coder</code><button data-copy="ollama run qwen2.5-coder">COPY</button></span></li>
-        <li>設定を保存したら、Cline の入力欄に、やりたいことを日本語で入力します。ファイルの編集やコマンドの実行は、その都度あなたの承認を求められます。</li>
-      </ol>
-      <div class="note"><b>注意</b> ── API キーは他人に見せないでください。ソースコードやリポジトリに書き込むことも避けてください。</div>
-    </div>
-  </article>
-
   <div class="card spine" style="--accent:var(--primary)">
     <div class="card-body">
-      <h3>使い分け</h3>
-      <p class="sub">2 つは同時に使えます</p>
+      <h3>使い方</h3>
       <ol class="steps">
-        <li><b>Copilot</b> ── エディタの中で動きます。コードを入力すると続きが薄い文字で提案され、<span class="kbd">Tab</span> で確定します。質問は Copilot のチャット画面から行います。自分で書きながら補完してほしいとき、短い関数や定型的なコードを書くときに向いています。</li>
-        <li><b>Cline</b> ── 左側の専用パネルで動きます。やりたいことを日本語で書いて実行します。複数ファイルにまたがる修正、新しいプログラムのひな形づくり、コマンドの実行や環境設定など、作業をまとめて任せたいときに向いています。</li>
+        <li><b>補完</b> ── エディタの中で動きます。コードを入力すると続きが薄い文字で提案され、<span class="kbd">Tab</span> で確定します。短い関数や定型的なコードを書くときに向いています。</li>
+        <li><b>チャット</b> ── Copilot のチャット画面で、エラーの意味やコードの書き方を日本語で質問できます。</li>
         <li><b>補完を一時的に止めたいとき</b> ── 画面下部のステータスバーにある Copilot のアイコンから、補完を一時停止できます。</li>
       </ol>
-      <p class="chip-label">AI 支援ツールの導入手順は、<a href="setup-vscode-ai.html">VS Code 導入・AI連携</a> の PART 02 と同じ内容です。</p>
     </div>
   </div>
 
@@ -488,7 +460,7 @@
   </div>
 
   <p class="foot">
-    この資料は、配布環境（DXS_mac_vscode_distribution / DXS_win_vscode_distribution）の README（2026 年 7 月版）をもとに、講義用に整理・改訂したものです。VS Code と AI 支援ツールのインストール手順は「<a href="setup-vscode-ai.html">VS Code 導入・AI連携</a>」と共通です。ほかの資料は <a href="index.html">資料一覧</a> から参照できます。
+    この資料は、配布環境（DXS_mac_vscode_distribution / DXS_win_vscode_distribution）の README（2026 年 7 月版）をもとに、講義用に整理・改訂したものです。VS Code と GitHub Copilot のインストール手順は「<a href="setup-vscode-ai.html">VS Code 導入・AI連携</a>」と共通です（この講義では、AI 支援ツールは GitHub Copilot だけを使います）。ほかの資料は <a href="index.html">資料一覧</a> から参照できます。
   </p>
 
 </div>
