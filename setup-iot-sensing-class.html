@@ -137,11 +137,11 @@
     <div class="card-body">
       <h3>対象の PC と必要なもの</h3>
       <ul class="plain">
-        <li><b>対象の PC</b>：Mac（Apple シリコン搭載機）、または Windows 10 / 11 の PC。Intel プロセッサ搭載の Mac には対応していません。該当する場合は担当教員に相談してください。</li>
+        <li><b>対象の PC</b>：Mac（Apple シリコン搭載機）、または 64 ビット版の Windows 10 / 11 の PC（x64 ベース、または Windows 11 の ARM ベース）。</li>
         <li><b>必要なもの</b>：PC の管理者パスワード、インターネット接続、配布したウェブカメラ。</li>
         <li>ダウンロードとインストールに時間がかかるため、電源アダプタを接続してから始めてください。</li>
       </ul>
-      <div class="note warn"><b>注意</b> ── 演習用プロジェクトは、iCloud Drive・Google Drive・OneDrive などのクラウド同期フォルダに保存しないでください。同期によってファイルが古い版に戻り、編集した内容が失われることがあります。Windows の「ドキュメント」や「デスクトップ」も OneDrive と同期していることが多いため、避けてください。このページでは保存先を、Mac は <span class="mono">~/Developer</span>（ホームフォルダ内の Developer フォルダ）、Windows は <span class="mono">C:\Dev</span> とします。</div>
+      <div class="note warn"><b>注意</b> ── 演習用プロジェクトは、iCloud Drive・Google Drive・OneDrive などのクラウド同期フォルダに保存しないでください。同期によってファイルが古い版に戻り、編集した内容が失われることがあります。Windows の「ドキュメント」や「デスクトップ」も OneDrive と同期していることが多いため、避けてください。このページでは保存先を、Mac は <span class="mono">~/Developer</span>（ホームフォルダ内の Developer フォルダ）、Windows は <span class="mono">C:\Dev</span> とします。どちらのフォルダも、まだない場合は PART 05 のコマンドで作成します（Windows で先に作る場合は、エクスプローラーで C ドライブに <span class="mono">Dev</span> フォルダを作成します）。</div>
     </div>
   </div>
 
@@ -182,9 +182,8 @@
           <li>インストールの最後に「Next steps」として表示される 2 行のコマンド（<span class="mono">echo</span> で始まる行と <span class="mono">eval</span> で始まる行）を、表示されたとおりに実行します。<figure class="shot"><a href="img/iot-sensing-class/mac-brew-next-steps.png" target="_blank" rel="noopener" class="zoom"><img src="img/iot-sensing-class/mac-brew-next-steps.png" alt="Next steps の表示の例。赤線の 2 行を実行します（ユーザー名などは各自の環境によって異なるため、自分の画面に表示された行を使います）。" loading="lazy"></a><figcaption>Next steps の表示の例。赤線の 2 行を実行します（ユーザー名などは各自の環境によって異なるため、自分の画面に表示された行を使います）。</figcaption></figure></li>
           <li>ターミナルをいったん終了し、もう一度開きます。</li>
         </ol>
-        <div class="note check"><b>確認</b> ── 次のコマンドを 1 行ずつ実行します。1 行目で Homebrew のバージョン（<span class="mono">Homebrew 4.x.x</span> など）が、2 行目で <span class="mono">/opt/homebrew</span> が表示されれば完了です。2 行目に <span class="mono">/usr/local</span> と表示された場合は Intel プロセッサ搭載の Mac です。担当教員に相談してください。
+        <div class="note check"><b>確認</b> ── 次のコマンドを実行し、Homebrew のバージョン（<span class="mono">Homebrew 4.x.x</span> など）が表示されれば完了です。
           <span class="chip"><code>brew -v</code><button data-copy="brew -v">COPY</button></span>
-          <span class="chip"><code>brew --prefix</code><button data-copy="brew --prefix">COPY</button></span>
         </div>
       </div>
     </div>
@@ -193,9 +192,12 @@
         <h3>Windows</h3>
         <p class="sub">MSYS2 と C++ コンパイラ（GCC）をインストールします</p>
         <ol class="steps" style="--accent:var(--win)">
-          <li><a href="https://www.msys2.org/" target="_blank" rel="noopener"><b>www.msys2.org</b></a> からインストーラをダウンロードして実行します。インストール先は変更せず、既定の <span class="mono">C:\msys64</span> のままにします。<figure class="shot"><a href="img/iot-sensing-class/win-msys2-site.png" target="_blank" rel="noopener" class="zoom"><img src="img/iot-sensing-class/win-msys2-site.png" alt="MSYS2 の公式サイト。「インストール」の項にあるインストーラ（x86_64 版）をダウンロードします。" loading="lazy"></a><figcaption>MSYS2 の公式サイト。「インストール」の項にあるインストーラ（x86_64 版）をダウンロードします。</figcaption></figure></li>
+          <li>PC の種類を確認します。「設定」→「システム」→「バージョン情報」を開き、「システムの種類」を確かめます。
+            <p class="chip-label"><b>「64 ビット オペレーティング システム、x64 ベース プロセッサ」</b>：このページの手順のとおりに進めます。</p>
+            <p class="chip-label"><b>「64 ビット オペレーティング システム、ARM ベース プロセッサ」（Windows 11）</b>：このページの手順のとおりに進めます。インストーラも x86_64 版をそのまま使います。Windows 11 には、x64 用のプログラムを ARM の PC で動かす仕組み（エミュレーション）があるため、同じ手順で動きます（処理はやや遅くなります）。Windows 10 の ARM ベースの PC は、この仕組みがないため使えません。</p></li>
+          <li><a href="https://www.msys2.org/" target="_blank" rel="noopener"><b>www.msys2.org</b></a> からインストーラ（x86_64 版）をダウンロードして実行します。インストール先は変更せず、既定の <span class="mono">C:\msys64</span> のままにします。<figure class="shot"><a href="img/iot-sensing-class/win-msys2-site.png" target="_blank" rel="noopener" class="zoom"><img src="img/iot-sensing-class/win-msys2-site.png" alt="MSYS2 の公式サイト。「インストール」の項にあるインストーラ（x86_64 版）をダウンロードします。" loading="lazy"></a><figcaption>MSYS2 の公式サイト。「インストール」の項にあるインストーラ（x86_64 版）をダウンロードします。</figcaption></figure></li>
           <li>スタートメニューから「<b>MSYS2 MINGW64</b>」を起動します。名前の似た「MSYS2 UCRT64」「MSYS2 CLANG64」「MSYS2 MSYS」と間違えないよう注意してください。</li>
-          <li>次のコマンドで、MSYS2 を最新の状態に更新します。確認を求められたら <span class="mono">y</span> を入力して Enter を押します。途中でウィンドウが閉じた場合は、MSYS2 MINGW64 を起動し直して、同じコマンドをもう一度実行します。
+          <li>次のコマンドで、MSYS2 を最新の状態に更新します。確認を求められたら <span class="mono">y</span> を入力して Enter を押します。途中で「To complete this update all MSYS2 processes including this terminal will be closed.」と表示されたら、<span class="mono">y</span> と Enter で進めます。更新のためにウィンドウが閉じるのは正常な動作です。MSYS2 MINGW64 を起動し直して、同じコマンドをもう一度実行します（「there is nothing to do」と表示されれば更新は完了です）。
             <span class="chip"><code>pacman -Syu</code><button data-copy="pacman -Syu">COPY</button></span><figure class="shot"><a href="img/iot-sensing-class/win-pacman-syu.png" target="_blank" rel="noopener" class="zoom"><img src="img/iot-sensing-class/win-pacman-syu.png" alt="「Proceed with installation? [Y/n]」と表示されたら、y を入力して Enter を押します。" loading="lazy" style="--w:560px"></a><figcaption>「Proceed with installation? [Y/n]」と表示されたら、y を入力して Enter を押します。</figcaption></figure></li>
           <li>次のコマンドで、C++ コンパイラ一式をインストールします。選択肢が表示されたらそのまま Enter を押し（すべてを選択）、続けて <span class="mono">y</span> を入力して Enter を押します。
             <span class="chip"><code>pacman -S mingw-w64-x86_64-toolchain</code><button data-copy="pacman -S mingw-w64-x86_64-toolchain">COPY</button></span><figure class="shot"><a href="img/iot-sensing-class/win-toolchain-select.png" target="_blank" rel="noopener" class="zoom"><img src="img/iot-sensing-class/win-toolchain-select.png" alt="「Enter a selection (default=all):」と表示されたら、何も入力せずに Enter を押します（すべてを選択）。" loading="lazy" style="--w:560px"></a><figcaption>「Enter a selection (default=all):」と表示されたら、何も入力せずに Enter を押します（すべてを選択）。</figcaption></figure></li>
@@ -235,17 +237,18 @@
         <h3>Windows</h3>
         <p class="sub">OpenCV と OpenGL 関連のライブラリをインストールし、環境変数 PATH を設定します</p>
         <ol class="steps" style="--accent:var(--win)">
-          <li>MSYS2 MINGW64 で、次の 4 つのコマンドを 1 行ずつ実行します。確認を求められたら、Enter または <span class="mono">y</span> と Enter で進めます。OpenCV は画像処理に、GLEW と freeglut は 3D 描画に、Qt6 は OpenCV のウィンドウ表示に使います。すべて終わるまで十数分以上かかることがあります。
+          <li>MSYS2 MINGW64 で、次の 5 つのコマンドを 1 行ずつ実行します。確認を求められたら、Enter または <span class="mono">y</span> と Enter で進めます。OpenCV は画像処理に、GLEW と freeglut は 3D 描画に、Qt6 は OpenCV のウィンドウ表示に使います。pkgconf は、インストールした OpenCV の確認（下の「確認」）に使います（入っている場合は何もしません）。すべて終わるまで十数分以上かかることがあります。
             <span class="chip"><code>pacman -S mingw-w64-x86_64-opencv</code><button data-copy="pacman -S mingw-w64-x86_64-opencv">COPY</button></span>
             <span class="chip"><code>pacman -S mingw-w64-x86_64-glew</code><button data-copy="pacman -S mingw-w64-x86_64-glew">COPY</button></span>
             <span class="chip"><code>pacman -S mingw-w64-x86_64-freeglut</code><button data-copy="pacman -S mingw-w64-x86_64-freeglut">COPY</button></span>
-            <span class="chip"><code>pacman -S mingw-w64-x86_64-qt6</code><button data-copy="pacman -S mingw-w64-x86_64-qt6">COPY</button></span><figure class="shot"><a href="img/iot-sensing-class/win-qt6-select.png" target="_blank" rel="noopener" class="zoom"><img src="img/iot-sensing-class/win-qt6-select.png" alt="Qt6 などで選択肢の一覧が表示されたら、何も入力せずに Enter を押します（すべてを選択）。続けて y と Enter で進めます。" loading="lazy" style="--w:560px"></a><figcaption>Qt6 などで選択肢の一覧が表示されたら、何も入力せずに Enter を押します（すべてを選択）。続けて y と Enter で進めます。</figcaption></figure></li>
+            <span class="chip"><code>pacman -S mingw-w64-x86_64-qt6</code><button data-copy="pacman -S mingw-w64-x86_64-qt6">COPY</button></span>
+            <span class="chip"><code>pacman -S --needed mingw-w64-x86_64-pkgconf</code><button data-copy="pacman -S --needed mingw-w64-x86_64-pkgconf">COPY</button></span><figure class="shot"><a href="img/iot-sensing-class/win-qt6-select.png" target="_blank" rel="noopener" class="zoom"><img src="img/iot-sensing-class/win-qt6-select.png" alt="Qt6 などで選択肢の一覧が表示されたら、何も入力せずに Enter を押します（すべてを選択）。続けて y と Enter で進めます。" loading="lazy" style="--w:560px"></a><figcaption>Qt6 などで選択肢の一覧が表示されたら、何も入力せずに Enter を押します（すべてを選択）。続けて y と Enter で進めます。</figcaption></figure></li>
           <li>環境変数 PATH に、次のフォルダを追加します。
             <span class="chip"><code>C:\msys64\mingw64\bin</code><button data-copy="C:\msys64\mingw64\bin">COPY</button></span>
             <p class="chip-label">① スタートメニューで「環境変数」と検索し、「システム環境変数の編集」を開きます。「システムのプロパティ」が表示されたら、「環境変数」ボタンを押します。</p><figure class="shot"><a href="img/iot-sensing-class/win-path-1-system-properties.png" target="_blank" rel="noopener" class="zoom"><img src="img/iot-sensing-class/win-path-1-system-properties.png" alt="「システムのプロパティ」の画面。下部の「環境変数」ボタンを押します。" loading="lazy" style="--w:360px"></a><figcaption>「システムのプロパティ」の画面。下部の「環境変数」ボタンを押します。</figcaption></figure>            <p class="chip-label">② 上段の「（ユーザー名）のユーザー環境変数」の一覧で「Path」を選び、「編集」を押します。</p><figure class="shot"><a href="img/iot-sensing-class/win-path-2-env-vars.png" target="_blank" rel="noopener" class="zoom"><img src="img/iot-sensing-class/win-path-2-env-vars.png" alt="「環境変数」の画面（上段のみ）。「Path」を選んで「編集」を押します。" loading="lazy" style="--w:460px"></a><figcaption>「環境変数」の画面（上段のみ）。「Path」を選んで「編集」を押します。</figcaption></figure>            <p class="chip-label">③「新規」を押して上の文字列を貼り付け、開いている画面をすべて「OK」で閉じます。</p><figure class="shot"><a href="img/iot-sensing-class/win-path-3-edit.png" target="_blank" rel="noopener" class="zoom"><img src="img/iot-sensing-class/win-path-3-edit.png" alt="「環境変数名の編集」の画面。一覧の最後に C:\msys64\mingw64\bin が追加されていれば正しく設定されています。" loading="lazy" style="--w:400px"></a><figcaption>「環境変数名の編集」の画面。一覧の最後に C:\msys64\mingw64\bin が追加されていれば正しく設定されています。</figcaption></figure></li>
           <li>Windows を再起動します。</li>
         </ol>
-        <div class="note check"><b>確認</b> ── MSYS2 MINGW64 で次のコマンドを実行し、<span class="mono">5.x.x</span> のように OpenCV のバージョンが表示されれば完了です。あわせて、再起動後に PowerShell で <span class="mono">g++ --version</span> を実行し、PART 01 と同じバージョンが表示されることも確かめます。
+        <div class="note check"><b>確認</b> ── MSYS2 MINGW64 で次のコマンドを実行し、<span class="mono">5.x.x</span> のように OpenCV のバージョンが表示されれば完了です。「command not found」と表示された場合は、起動したターミナルが「MSYS2 MINGW64」であることと、上の pkgconf のインストールを確認します。あわせて、再起動後に PowerShell で <span class="mono">g++ --version</span> を実行し、PART 01 と同じバージョンが表示されることも確かめます。
           <span class="chip"><code>pkg-config --modversion opencv5</code><button data-copy="pkg-config --modversion opencv5">COPY</button></span>
         </div>
       </div>
@@ -263,7 +266,7 @@
         <ol class="steps" style="--accent:var(--mac)">
           <li><a href="https://code.visualstudio.com" target="_blank" rel="noopener"><b>code.visualstudio.com</b></a> から Mac 版（Universal）をダウンロードします。<figure class="shot"><a href="img/iot-sensing-class/mac-vscode-download.png" target="_blank" rel="noopener" class="zoom"><img src="img/iot-sensing-class/mac-vscode-download.png" alt="VS Code の公式サイト。「Download for macOS」を押します。" loading="lazy"></a><figcaption>VS Code の公式サイト。「Download for macOS」を押します。</figcaption></figure></li>
           <li>ダウンロードした .zip ファイルを展開し、<b>Visual Studio Code.app</b> を「アプリケーション」フォルダに移動します。</li>
-          <li>初めて起動したときに確認のダイアログが表示されたら、「開く」を選びます。</li>
+          <li>初めて起動したときに確認のダイアログが表示されたら、「開く」を選びます。この時点では、アカウントへのサインインは不要です。サインインを求められた場合はスキップし、GitHub へのサインインは PART 04 で行います。</li>
           <li>次の 2 つの拡張機能をインストールします。VS Code で <span class="kbd">⌘</span> + <span class="kbd">P</span> を押して入力欄を開き、コマンドを貼り付けて Return を押します。
             <span class="chip"><code>ext install ms-vscode.cpptools-extension-pack</code><button data-copy="ext install ms-vscode.cpptools-extension-pack">COPY</button></span>
             <span class="chip"><code>ext install vadimcn.vscode-lldb</code><button data-copy="ext install vadimcn.vscode-lldb">COPY</button></span>
@@ -278,7 +281,8 @@
         <ol class="steps" style="--accent:var(--win)">
           <li><a href="https://code.visualstudio.com" target="_blank" rel="noopener"><b>code.visualstudio.com</b></a> から Windows 版（User Installer）をダウンロードします。<figure class="shot"><a href="img/iot-sensing-class/win-vscode-download.png" target="_blank" rel="noopener" class="zoom"><img src="img/iot-sensing-class/win-vscode-download.png" alt="VS Code の公式サイト（日本語表示）。「Windows 版ダウンロード」を押します。" loading="lazy"></a><figcaption>VS Code の公式サイト（日本語表示）。「Windows 版ダウンロード」を押します。</figcaption></figure></li>
           <li>インストーラを実行します。「PATH への追加」にチェックが入っていることを確認します（既定でチェックされています）。</li>
-          <li>インストールが終わったら、VS Code を起動します。</li>
+          <li>「GitHub Copilot CLI」の画面が表示された場合は、3 番目の「Don't add the copilot command」を選び、「次へ」を押します（ターミナルで使う別の製品で、この講義では使いません。エディタ内の AI 支援は PART 04 で設定します）。この画面は、上の「PATH への追加」とは別の設定です。<figure class="shot"><a href="img/iot-sensing-class/win-vscode-copilot-cli.png" target="_blank" rel="noopener" class="zoom"><img src="img/iot-sensing-class/win-vscode-copilot-cli.png" alt="VS Code のインストーラに表示される GitHub Copilot CLI の画面。赤枠の「Don't add the copilot command」を選びます。" loading="lazy" style="--w:520px"></a><figcaption>赤枠の「Don't add the copilot command」を選びます（画像では 1 番目が選ばれた状態になっているので、そのまま真似しないでください）。</figcaption></figure></li>
+          <li>インストールが終わったら、VS Code を起動します。この時点では、アカウントへのサインインは不要です。サインインを求められた場合はスキップし、GitHub へのサインインは PART 04 で行います。</li>
           <li>拡張機能 C/C++ Extension Pack をインストールします。<span class="kbd">Ctrl</span> + <span class="kbd">P</span> を押して入力欄を開き、コマンドを貼り付けて Enter を押します。
             <span class="chip"><code>ext install ms-vscode.cpptools-extension-pack</code><button data-copy="ext install ms-vscode.cpptools-extension-pack">COPY</button></span>
             <p class="chip-label">左側の拡張機能ビュー（<span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">X</span>）で名前を検索してインストールしても構いません。</p></li>
@@ -302,18 +306,19 @@
   <article class="card tool spine" data-t="copilot">
     <div class="toolhead">
       <span class="idx">01</span>
-      <div class="tt"><span class="name">GitHub Copilot</span><span class="tsub">VS Code に標準で統合され、クレジットカードの登録なしで使える</span></div>
-      <span class="free-tag">無料：月 2,000 補完・50 チャット</span>
+      <div class="tt"><span class="name">GitHub Copilot</span><span class="tsub">拡張機能「GitHub Copilot Chat」で、補完とチャットの両方を使う</span></div>
+      <span class="free-tag">無料プラン：補完は月 2,000 回まで</span>
     </div>
     <div class="card-body">
       <ol class="steps">
-        <li>拡張機能「GitHub Copilot」をインストールします（チャット機能も含まれます）。<span class="kbd">⌘</span> + <span class="kbd">P</span>（Windows は <span class="kbd">Ctrl</span> + <span class="kbd">P</span>）で入力欄を開き、次のコマンドを貼り付けて実行します。
-          <span class="chip"><code>ext install GitHub.copilot</code><button data-copy="ext install GitHub.copilot">COPY</button></span></li>
+        <li>左側の拡張機能ビューで「GitHub Copilot Chat」を検索し、インストール済みか確認します（VS Code に最初から入っている場合があります）。インストール済みなら、次の手順に進みます。入っていない場合だけ、<span class="kbd">⌘</span> + <span class="kbd">P</span>（Windows は <span class="kbd">Ctrl</span> + <span class="kbd">P</span>）で入力欄を開き、次のコマンドを貼り付けて実行します。
+          <span class="chip"><code>ext install GitHub.copilot-chat</code><button data-copy="ext install GitHub.copilot-chat">COPY</button></span>
+          <p class="chip-label">以前の拡張機能「GitHub Copilot」（GitHub.copilot）は非推奨になり、補完も GitHub Copilot Chat が担うようになりました。「GitHub Copilot」をインストールする必要はありません。</p></li>
         <li>画面右下の通知、または左下のアカウントアイコンから、GitHub アカウントでサインインします。GitHub アカウントがない場合は、<a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> で作成します。</li>
         <li>ブラウザが開いたら「Authorize」を選びます。自動的に VS Code に戻ります。</li>
-        <li>プランの選択で「Free」を選びます（支払い情報は不要です）。適当なソースファイルを開いて入力し、薄い文字で続きが提案されれば完了です。</li>
+        <li>プランの選択で「Free」を選びます。拡張機能のインストールと、GitHub へのサインイン（利用の開始）は別の手順です。適当なソースファイルを開いて入力し、薄い文字で続きが提案されれば完了です。</li>
       </ol>
-      <div class="note"><b>注意</b> ── 無料プランは月 2,000 回の補完と 50 回のチャットまでです。頻繁に使うと 1 週間ほどで上限に達します。</div>
+      <div class="note"><b>注意</b> ── 無料プランの補完は月 2,000 回までで、チャットにも利用の上限があります。頻繁に使うと、月の途中で上限に達することがあります。</div>
     </div>
   </article>
 
@@ -352,7 +357,7 @@
         <p class="sub">保存先：<span class="mono">C:\Dev</span></p>
         <ol class="steps" style="--accent:var(--win)">
           <li><a href="https://git-scm.com/download/win" target="_blank" rel="noopener"><b>git-scm.com/download/win</b></a> から Git for Windows のインストーラをダウンロードして実行します。設定項目はすべて既定のままで構いません。</li>
-          <li>PowerShell を新しく起動し、次のコマンドで Git のバージョンが表示されることを確かめます。
+          <li>スタートメニューで「PowerShell」と検索し、「Windows PowerShell」を起動します。Git のインストール前から開いていた場合は、いったん閉じて開き直します。管理者として実行する必要はありません。次のコマンドで、Git のバージョンが表示されることを確かめます。
             <span class="chip"><code>git --version</code><button data-copy="git --version">COPY</button></span></li>
           <li>PowerShell で、次の 3 つのコマンドを 1 行ずつ実行します。1 行目で保存先のフォルダを作成し、2 行目でそのフォルダに移動し、3 行目で演習用プロジェクトをダウンロードします。
             <span class="chip"><code>mkdir C:\Dev -Force</code><button data-copy="mkdir C:\Dev -Force">COPY</button></span>
@@ -370,7 +375,7 @@
       <h3>2 日目以降：授業ごとのプログラムの受け取り</h3>
       <p class="sub">演習のプログラムは、授業の日ごとに演習用プロジェクトへ追加されます</p>
       <ol class="steps">
-        <li>授業の最初に、VS Code で演習用プロジェクトを開き、左側の「ソース管理」ビューのメニュー（…）から「プル」を実行します。ターミナルで次のコマンドを実行しても同じです（Mac は <span class="mono">~/Developer/IoT_sensing_class</span>、Windows は <span class="mono">C:\Dev\IoT_sensing_class</span> に移動してから実行します）。
+        <li>授業の最初に、VS Code で演習用プロジェクトを開き、左側の「ソース管理」ビューのメニュー（…）から「プル」を実行します。VS Code が「制限モード」で開いた場合は、開いたのが授業で指定したフォルダであることを確かめてから、PART 05 と同じようにフォルダーの作成者を信頼します。ターミナルで次のコマンドを実行しても同じです（Mac は <span class="mono">~/Developer/IoT_sensing_class</span>、Windows は <span class="mono">C:\Dev\IoT_sensing_class</span> に移動してから実行します）。
           <span class="chip"><code>git pull</code><button data-copy="git pull">COPY</button></span></li>
         <li>その日の演習のフォルダ（<span class="mono">day2_…</span> など）が追加されます。前の日のフォルダは変更されないため、自分で書き換えた内容はそのまま残ります。</li>
       </ol>
@@ -440,11 +445,13 @@
         <thead><tr><th>症状</th><th>対象</th><th>対処</th></tr></thead>
         <tbody>
           <tr><th>「<span class="mono">brew: command not found</span>」と表示される</th><td>Mac</td><td>PART 01 の手順 05（Next steps の 2 行）が実行されていません。表示された 2 行のコマンドを実行し、ターミナルを開き直してください。</td></tr>
-          <tr><th>ビルド時に <span class="mono">opencv2/opencv.hpp</span> が見つからない、またはリンクエラーになる</th><td>Mac</td><td>PART 02 の OpenCV のインストールが完了しているか確認してください。<span class="mono">brew --prefix</span> の結果が <span class="mono">/usr/local</span> の場合は Intel Mac のため、担当教員に相談してください。</td></tr>
+          <tr><th>ビルド時に <span class="mono">opencv2/opencv.hpp</span> が見つからない、またはリンクエラーになる</th><td>Mac</td><td>PART 02 の OpenCV のインストールが完了しているか確認してください。</td></tr>
           <tr><th>ビルド時に <span class="mono">GL/glut.h</span> が見つからない</th><td>Mac</td><td>XQuartz がインストールされていません。PART 02 の手順 02・03 を行ってください（インストール後のログアウトとログインも必要です）。</td></tr>
           <tr><th>実行時に「<span class="mono">dyld: Library not loaded</span>」などのエラーが出る</th><td>Mac</td><td>ライブラリの版が一致していません。<span class="mono">brew update</span> を実行した後に <span class="mono">brew upgrade opencv</span> を実行し、ビルドし直してください。</td></tr>
           <tr><th>デバッグ実行がカメラの起動時に止まる</th><td>Mac</td><td>「実行とデバッグ」ビューの BREAKPOINTS 欄で「C++: on throw」のチェックを外してください。macOS のカメラ機能が内部で発生させる無害な例外で停止しているだけで、プログラムの不具合ではありません。</td></tr>
-          <tr><th>MSYS2 で <span class="mono">g++</span> が見つからない</th><td>Windows</td><td>起動したターミナルが「MSYS2 MINGW64」であることを確認し、PART 01 の手順 04 をやり直してください。</td></tr>
+          <tr><th>MSYS2 で <span class="mono">g++</span> が見つからない</th><td>Windows</td><td>起動したターミナルが「MSYS2 MINGW64」であることを確認し、PART 01 の手順 05 をやり直してください。</td></tr>
+          <tr><th>MSYS2 のインストール中に「failed retrieving file … Operation too slow」や「too many errors from mirror…, skipping」と表示される</th><td>Windows</td><td>ダウンロード先のサーバ（ミラー）の通信が遅く、別のミラーに切り替えている表示です。これだけでは失敗ではありません。最後まで待ち、最後に error で終わっていなければそのまま進めます。error で終わった場合は、同じコマンドをもう一度実行します。</td></tr>
+          <tr><th>プルのときに「dubious ownership」（安全でないリポジトリ）と表示される</th><td>共通</td><td>VS Code のフォルダーの信頼（制限モード）とは別の、Git の安全確認です。保存先のフォルダを、管理者として作成した場合などに表示されます。開いているのが自分でクローンした <span class="mono">IoT_sensing_class</span> のフォルダであることを確かめてから、メッセージの中に表示される <span class="mono">git config --global --add safe.directory …</span> のコマンドを、そのまま PowerShell（Mac はターミナル）で実行し、もう一度プルします。</td></tr>
           <tr><th>ビルド時に <span class="mono">opencv2/opencv.hpp</span> や <span class="mono">GL/glut.h</span> が見つからない</th><td>Windows</td><td>PART 02 の手順 01 のコマンドを、MSYS2 MINGW64 でもう一度実行してください。</td></tr>
           <tr><th>実行時に「DLL が見つからない」というエラーが出る</th><td>Windows</td><td>PART 02 の手順 02・03（PATH の設定と再起動）を行ってください。入力した文字列に、全角文字や余分な空白が含まれていないかも確認してください。</td></tr>
           <tr><th>PowerShell で <span class="mono">git</span> が見つからない</th><td>Windows</td><td>Git をインストールした後に、PowerShell を新しく起動し直してください。コマンドプロンプトではなく PowerShell を使います。</td></tr>
