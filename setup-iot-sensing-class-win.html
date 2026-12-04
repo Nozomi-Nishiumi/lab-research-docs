@@ -74,6 +74,9 @@
   .chip button{font-family:var(--mono);font-size:11px;letter-spacing:.05em;border:none;border-left:1px solid #1D2740;background:#18223B;color:var(--code-dim);padding:0 13px;cursor:pointer;transition:color .15s,background .15s;flex:0 0 auto;}
   .chip button:hover{background:#212D4B;color:#fff;}
   .chip button.done{color:#6FE0A6;}
+  /* 選択してコピーしたときに、コマンドだけが入るようにする（ボタンの文字「COPY」を含めない。クリックでコマンド全体を選択） */
+  .chip code{-webkit-user-select:all;user-select:all;}
+  .chip button{-webkit-user-select:none;user-select:none;}
   .chip-label{font-size:12px;color:var(--muted);margin:10px 0 0;}
 
   .note{margin-top:16px;background:color-mix(in srgb,var(--accent,var(--primary)) 7%,var(--panel));border:1px solid color-mix(in srgb,var(--accent,var(--primary)) 26%,var(--line));border-radius:10px;padding:12px 15px;font-size:13.5px;}
