@@ -146,6 +146,7 @@
     <a href="#p4">04 AI 支援ツール</a>
     <a href="#p5">05 演習用プロジェクト</a>
     <a href="#p6">06 動作確認</a>
+    <a href="#next">構築が終わったあと</a>
     <a href="#trouble">トラブルシューティング</a>
     <a href="index.html">← 資料一覧</a>
   </nav>
@@ -273,7 +274,13 @@
         <li>左側の拡張機能ビューで「GitHub Copilot Chat」を検索し、インストール済みか確認します（VS Code に最初から入っている場合があります）。インストール済みなら、次の手順に進みます。入っていない場合だけ、<span class="kbd">Ctrl</span> + <span class="kbd">P</span> で入力欄を開き、次のコマンドを貼り付けて実行します。
           <span class="chip"><code>ext install GitHub.copilot-chat</code><button data-copy="ext install GitHub.copilot-chat">COPY</button></span>
           <p class="chip-label">以前の拡張機能「GitHub Copilot」（GitHub.copilot）は非推奨になり、補完も GitHub Copilot Chat が担うようになりました。「GitHub Copilot」をインストールする必要はありません。</p></li>
-        <li>画面右下の通知、または左下のアカウントアイコンから、GitHub アカウントでサインインします。GitHub アカウントがない場合は、<a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> で作成します。</li>
+        <li>GitHub アカウントでのサインインを始めます。GitHub アカウントがない場合は、先に <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> で作成します。サインインは、次のどれかから始められます（どれでも同じです）。
+          <ul class="plain">
+            <li>ウィンドウ上部のタイトルバーにある「Sign In」（サインイン）</li>
+            <li>左下のアカウントアイコンのメニューにある「Sign in to use GitHub Copilot」</li>
+            <li>右下のステータスバーにある Copilot のアイコン</li>
+          </ul>
+          サインインの方法を選ぶ画面が出たら、「GitHub」を選びます。</li>
         <li>ブラウザが開きます。表示される画面は、そのときの状況によって変わります。出てきた画面に応じて、次のように進めます。
           <ul class="plain">
             <li>GitHub のサインインの画面が出た場合：ユーザー名とパスワードを入力して、サインインします。</li>
@@ -281,7 +288,7 @@
             <li>ブラウザが「Visual Studio Code を開きますか？」と確認してきた場合：「開く」を選びます。</li>
           </ul>
           VS Code に戻り、左下のアカウントアイコンを押して自分の GitHub のアカウント名が表示されれば、サインインは完了です。VS Code に戻らない場合は、VS Code のウィンドウに切り替えて、もう一度この手順のサインインをやり直します。</li>
-        <li>プランの選択で「Free」を選びます。拡張機能のインストールと、GitHub へのサインイン（利用の開始）は別の手順です。適当なソースファイルを開いて入力し、薄い文字で続きが提案されれば完了です。</li>
+        <li>プランを選ぶ操作はありません。有料プランを契約していないアカウントでサインインすると、自動的に無料プラン（Copilot Free）で使えるようになります。有料プランの案内が表示されても、申し込む必要はありません。適当なソースファイルを開いて入力し、薄い文字で続きが提案されれば完了です。</li>
       </ol>
       <div class="note"><b>注意</b> ── 無料プランの補完は月 2,000 回までで、チャットにも利用の上限があります。頻繁に使うと、月の途中で上限に達することがあります。</div>
     </div>
@@ -320,19 +327,6 @@
   </div>
   <div class="note check" style="margin:0 0 26px"><b>確認</b> ── VS Code の左側のエクスプローラーに、<span class="mono">day1_setup_check</span>、<span class="mono">common_functions</span>、<span class="mono">common_data</span> のフォルダが表示されれば完了です。</div>
 
-  <div class="card spine" style="--accent:var(--primary)">
-    <div class="card-body">
-      <h3>2 日目以降：授業ごとのプログラムの受け取り</h3>
-      <p class="sub">演習のプログラムは、授業の日ごとに演習用プロジェクトへ追加されます</p>
-      <ol class="steps">
-        <li>授業の最初に、VS Code で演習用プロジェクトを開き、左側の「ソース管理」ビューのメニュー（…）から「プル」を実行します。VS Code が「制限モード」で開いた場合は、開いたのが授業で指定したフォルダであることを確かめてから、PART 05 と同じようにフォルダーの作成者を信頼します。ターミナルで次のコマンドを実行しても同じです（<span class="mono">C:\Developer\IoT_sensing_class</span> に移動してから実行します）。
-          <span class="chip"><code>git pull</code><button data-copy="git pull">COPY</button></span></li>
-        <li>その日の演習のフォルダ（<span class="mono">day2_…</span> など）が追加されます。前の日のフォルダは変更されないため、自分で書き換えた内容はそのまま残ります。</li>
-      </ol>
-      <div class="note"><b>注意</b> ── <span class="mono">common_functions</span> と <span class="mono">common_data</span> の中のファイルは書き換えないでください。授業で更新することがあり、書き換えていると受け取りのときに衝突します。</div>
-    </div>
-  </div>
-
   <!-- ================= PART 6 ================= -->
   <div class="part" id="p6"><span class="no">PART 06</span><h2>動作確認</h2><span class="rule"></span></div>
 
@@ -370,6 +364,22 @@
         <li>回転するレゴの人形が表示された</li>
         <li>人形の胸のパネルに、ウェブカメラの映像と「camera: OK」が表示された</li>
       </ol>
+    </div>
+  </div>
+
+  <!-- ================= 構築が終わったあと ================= -->
+  <div class="part" id="next"><span class="no">NEXT</span><h2>構築が終わったあと</h2><span class="rule"></span></div>
+
+  <div class="card spine" style="--accent:var(--primary)">
+    <div class="card-body">
+      <h3>2 日目以降：授業ごとのプログラムの受け取り</h3>
+      <p class="sub">演習のプログラムは、授業の日ごとに演習用プロジェクトへ追加されます</p>
+      <ol class="steps">
+        <li>授業の最初に、VS Code で演習用プロジェクトを開き、左側の「ソース管理」ビューのメニュー（…）から「プル」を実行します。VS Code が「制限モード」で開いた場合は、開いたのが授業で指定したフォルダであることを確かめてから、PART 05 と同じようにフォルダーの作成者を信頼します。ターミナルで次のコマンドを実行しても同じです（<span class="mono">C:\Developer\IoT_sensing_class</span> に移動してから実行します）。
+          <span class="chip"><code>git pull</code><button data-copy="git pull">COPY</button></span></li>
+        <li>その日の演習のフォルダ（<span class="mono">day2_…</span> など）が追加されます。前の日のフォルダは変更されないため、自分で書き換えた内容はそのまま残ります。</li>
+      </ol>
+      <div class="note"><b>注意</b> ── <span class="mono">common_functions</span> と <span class="mono">common_data</span> の中のファイルは書き換えないでください。授業で更新することがあり、書き換えていると受け取りのときに衝突します。</div>
     </div>
   </div>
 
