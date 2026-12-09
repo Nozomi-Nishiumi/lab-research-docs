@@ -331,6 +331,7 @@
         <li>新しいウィンドウに、回転するレゴの人形が表示されます。人形の胸のパネルに、ウェブカメラの映像と「SETUP COMPLETE」「camera: OK」の文字が表示されれば成功です。<figure class="shot"><a href="img/iot-sensing-class/setup-check-result.png" target="_blank" rel="noopener" class="zoom"><img src="img/iot-sensing-class/setup-check-result.png" alt="動作確認プログラムの画面の見本。回転するレゴの人形の胸のパネルに SETUP COMPLETE と表示されている。" loading="lazy" style="--w:300px"></a><figcaption>完了したときの画面の見本（カメラの映像部分は省略）。実際には、胸のパネルにカメラの映像と「camera: OK」が表示されます。</figcaption></figure></li>
         <li>確認したら、ESC キーを押すか、ウィンドウを閉じて終了します。</li>
       </ol>
+      <div class="note warn"><b>注意</b> ── 実行には、上の <span class="kbd">⌘</span> + <span class="kbd">Shift</span> + <span class="kbd">B</span> を使います。<span class="kbd">F5</span>（デバッグ実行）で起動すると、カメラを開くところでプログラムが一時停止し、途中で止まったように見えます。その場合は、下のトラブルシューティングの「デバッグ実行（F5）で起動すると、途中で止まる」を見てください。</div>
     </div>
   </div>
 
@@ -387,7 +388,7 @@
           <tr><th>ビルド時に <span class="mono">opencv2/opencv.hpp</span> が見つからない、またはリンクエラーになる</th><td>PART 02 の OpenCV のインストールが完了しているか確認してください。</td></tr>
           <tr><th>ビルド時に <span class="mono">GL/glut.h</span> が見つからない</th><td>XQuartz がインストールされていません。PART 02 の手順 02・03 を行ってください（インストール後のログアウトとログインも必要です）。</td></tr>
           <tr><th>実行時に「<span class="mono">dyld: Library not loaded</span>」などのエラーが出る</th><td>ライブラリの版が一致していません。<span class="mono">brew update</span> を実行した後に <span class="mono">brew upgrade opencv</span> を実行し、ビルドし直してください。</td></tr>
-          <tr><th>デバッグ実行がカメラの起動時に止まる</th><td>「実行とデバッグ」ビューの BREAKPOINTS 欄で「C++: on throw」のチェックを外してください。macOS のカメラ機能が内部で発生させる無害な例外で停止しているだけで、プログラムの不具合ではありません。</td></tr>
+          <tr><th>デバッグ実行（<span class="kbd">F5</span>）で起動すると、途中で止まる。ターミナルに日時で始まる英語の行が多数表示され、「<span class="mono">[OK] OpenGL のウィンドウ</span>」の表示のあとで進まなくなる</th><td>カメラを開くところで、デバッガがプログラムを一時停止しています。macOS のカメラ機能が内部で発生させる無害な例外で止まっているだけで、プログラムの不具合ではありません。「実行とデバッグ」ビューの BREAKPOINTS 欄で「C++: on throw」のチェックを外し、上部の「続行」（▶）を押すと、続きが実行されます。日時で始まる英語の行は、macOS が出している記録で、エラーではありません。デバッグの必要がなければ、デバッグを停止（■）して、<span class="kbd">⌘</span> + <span class="kbd">Shift</span> + <span class="kbd">B</span> で実行してください。</td></tr>
           <tr><th>プルのときに「dubious ownership」（安全でないリポジトリ）と表示される</th><td>VS Code のフォルダーの信頼（制限モード）とは別の、Git の安全確認です。保存先のフォルダを、管理者として作成した場合などに表示されます。開いているのが自分でクローンした <span class="mono">IoT_sensing_class</span> のフォルダであることを確かめてから、メッセージの中に表示される <span class="mono">git config --global --add safe.directory …</span> のコマンドを、そのままターミナルで実行し、もう一度プルします。</td></tr>
           <tr><th>「演習のフォルダの main.cpp を開いてから実行してください」と表示される</th><td>エディタで開いているファイルが、演習のフォルダ以外のもの（<span class="mono">common_functions</span> の中のファイルなど）になっています。<span class="mono">day1_setup_check/main.cpp</span> を開いてから、もう一度実行してください。</td></tr>
           <tr><th>胸のパネルに「camera: NOT FOUND」と表示される</th><td>カメラを開けていません。ウェブカメラの接続と、PART 06 のカメラの使用許可を確認してください。プログラムは 2 秒ごとにカメラを開き直すため、許可した後はそのまま待つと映像が表示されます。</td></tr>
