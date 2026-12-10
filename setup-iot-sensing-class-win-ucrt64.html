@@ -136,7 +136,7 @@
   <h1>開発環境の構築手順（Windows・UCRT64 版）</h1>
   <p class="lede">講義「IoT・画像計測」の演習では、C++ と画像処理ライブラリ OpenCV を使ってカメラの映像を処理します。このページの手順に従って、各自の Windows の PC に開発環境を構築してください。PART 01 から順に進め、各 PART の「確認」で表示が正しいことを確かめてから次に進みます。コマンドは、右端の COPY ボタンで 1 行ずつコピーできます。</p>
 
-    <div class="note warn" style="margin:0 0 22px"><b>UCRT64 版について</b> ── MSYS2 は 2026 年 3 月に、これまでの手順で使っていた「MINGW64」環境の廃止を発表し、同年 10 月から MINGW64 向けのパッケージの配布を順に止めています。OpenCV の MINGW64 版（<span class="mono">mingw-w64-x86_64-opencv</span>）はすでに配布されていません（インストールしようとすると「target not found」と表示されます）。このページでは、MSYS2 が標準として勧めている「UCRT64」環境を使います。MINGW64 で構築を済ませた PC は、そのままでも動きますが、いずれ UCRT64 で入れ直してください。</div>
+    <div class="note warn" style="margin:0 0 22px"><b>UCRT64 版について</b> ── MSYS2 は 2026 年 3 月に、これまでの手順で使っていた「MINGW64」環境の廃止を発表し、同年 10 月から MINGW64 向けのパッケージの配布を順に止めています。OpenCV の MINGW64 版（<span class="mono">mingw-w64-x86_64-opencv</span>）はすでに配布されていません（インストールしようとすると「target not found」と表示されます）。このページでは、MSYS2 が標準として勧めている「UCRT64」環境を使います。MINGW64 で構築した PC では、この講義のプログラムはビルドできません。このページの手順で、UCRT64 を入れてください。なお、PART 01 の手順 04 を実行すると、MINGW64 の OpenCV を使う以前のプログラムは動かなくなります。</div>
 <nav class="osnav" style="--osc:var(--win);--osc2:var(--mac)"><span class="lbl">OS：</span><a href="setup-iot-sensing-class-mac.html">Mac</a><span class="cur">Windows</span><a href="setup-iot-sensing-class.html">← OS の選択</a></nav>
   <nav class="toc">
     <a href="#p0">00 はじめに</a>
@@ -198,9 +198,9 @@
           <p class="chip-label"><b>「64 ビット オペレーティング システム、ARM ベース プロセッサ」（Windows 11）</b>：このページの手順のとおりに進めます。インストーラも x86_64 版をそのまま使います。Windows 11 には、x64 用のプログラムを ARM の PC で動かす仕組み（エミュレーション）があるため、同じ手順で動きます（処理はやや遅くなります）。Windows 10 の ARM ベースの PC は、この仕組みがないため使えません。</p></li>
         <li><a href="https://www.msys2.org/" target="_blank" rel="noopener"><b>www.msys2.org</b></a> からインストーラ（x86_64 版）をダウンロードして実行します。インストール先は変更せず、既定の <span class="mono">C:\msys64</span> のままにします。<figure class="shot"><a href="img/iot-sensing-class/win-msys2-site.png" target="_blank" rel="noopener" class="zoom"><img src="img/iot-sensing-class/win-msys2-site.png" alt="MSYS2 の公式サイト。「インストール」の項にあるインストーラ（x86_64 版）をダウンロードします。" loading="lazy"></a><figcaption>MSYS2 の公式サイト。「インストール」の項にあるインストーラ（x86_64 版）をダウンロードします。</figcaption></figure></li>
         <li>スタートメニューから「<b>MSYS2 UCRT64</b>」を起動します。名前の似た「MSYS2 MINGW64」「MSYS2 CLANG64」「MSYS2 CLANGARM64」「MSYS2 MSYS」と間違えないよう注意してください。</li>
-        <li>次のコマンドで、MSYS2 を最新の状態に更新します。確認を求められたら <span class="mono">y</span> を入力して Enter を押します。途中で「To complete this update all MSYS2 processes including this terminal will be closed.」と表示されたら、<span class="mono">y</span> と Enter で進めます。更新のためにウィンドウが閉じるのは正常な動作です。MSYS2 UCRT64 を起動し直して、同じコマンドをもう一度実行します（「there is nothing to do」と表示されれば更新は完了です）。
+        <li>次のコマンドで、MSYS2 を最新の状態に更新します。確認を求められたら <span class="mono">y</span> を入力して Enter を押します。途中で「To complete this update all MSYS2 processes including this terminal will be closed.」と表示されたら、<span class="mono">y</span> と Enter で進めます（表示は、PC の設定によって英語または日本語になります。日本語では「更新を完了するために、この端末を含む全ての MSYS2 プロセスが閉じられます。」）。更新のためにウィンドウが閉じるのは正常な動作です。MSYS2 UCRT64 を起動し直して、同じコマンドをもう一度実行します。2 回目のコマンドが最後まで進み、入力を待つ状態に戻れば、更新は完了です。エラーで終わった場合は、同じコマンドをもう一度実行します（<a href="#trouble">トラブルシューティング</a>を参照）。
           <span class="chip"><code>pacman -Syu</code><button data-copy="pacman -Syu">COPY</button></span></li>
-        <li>次のコマンドで、C++ コンパイラ一式をインストールします。「Enter a selection (default=all):」と表示されたら、何も入力せずに Enter を押し（すべてを選択）、続けて <span class="mono">y</span> を入力して Enter を押します。
+        <li>次のコマンドで、C++ コンパイラ一式をインストールします。「Enter a selection (default=all):」（日本語では「選択して下さい (デフォルト=all):」）と表示されたら、何も入力せずに Enter を押し（すべてを選択）、続けて <span class="mono">y</span> を入力して Enter を押します。エラーで終わった場合は、同じコマンドをもう一度実行します。
           <span class="chip"><code>pacman -S mingw-w64-ucrt-x86_64-toolchain</code><button data-copy="pacman -S mingw-w64-ucrt-x86_64-toolchain">COPY</button></span></li>
       </ol>
       <div class="note check"><b>確認</b> ── MSYS2 UCRT64 で次のコマンドを実行し、<span class="mono">g++.exe (Rev…, Built by MSYS2 project)</span> のようにバージョンが表示されれば完了です。
@@ -216,7 +216,7 @@
     <div class="card-body">
       <h3>OpenCV と OpenGL 関連のライブラリをインストールし、環境変数 PATH を設定します</h3>
       <ol class="steps" style="--accent:var(--win)">
-        <li>MSYS2 UCRT64 で、次の 5 つのコマンドを 1 行ずつ実行します。確認を求められたら、Enter または <span class="mono">y</span> と Enter で進めます。OpenCV は画像処理に、GLEW と freeglut は 3D 描画に、Qt6 は OpenCV のウィンドウ表示に使います。pkgconf は、インストールした OpenCV の確認（下の「確認」）に使います（入っている場合は何もしません）。すべて終わるまで十数分以上かかることがあります。
+        <li>MSYS2 UCRT64 で、次の 5 つのコマンドを 1 行ずつ実行します。確認を求められたら、Enter または <span class="mono">y</span> と Enter で進めます。OpenCV は画像処理に、GLEW と freeglut は 3D 描画に、Qt6 は OpenCV のウィンドウ表示に使います。pkgconf は、インストールした OpenCV の確認（下の「確認」）に使います（入っている場合は何もしません）。すべて終わるまで十数分以上かかることがあります。途中のコマンドがエラーで終わった場合は、そのコマンドをもう一度実行します。
           <span class="chip"><code>pacman -S mingw-w64-ucrt-x86_64-opencv</code><button data-copy="pacman -S mingw-w64-ucrt-x86_64-opencv">COPY</button></span>
           <span class="chip"><code>pacman -S mingw-w64-ucrt-x86_64-glew</code><button data-copy="pacman -S mingw-w64-ucrt-x86_64-glew">COPY</button></span>
           <span class="chip"><code>pacman -S mingw-w64-ucrt-x86_64-freeglut</code><button data-copy="pacman -S mingw-w64-ucrt-x86_64-freeglut">COPY</button></span>
@@ -393,14 +393,14 @@
         <thead><tr><th>症状</th><th>対処</th></tr></thead>
         <tbody>
           <tr><th>MSYS2 で <span class="mono">g++</span> が見つからない</th><td>起動したターミナルが「MSYS2 UCRT64」であることを確認し、PART 01 の手順 05 をやり直してください。</td></tr>
-          <tr><th>MSYS2 のインストール中に「failed retrieving file … Operation too slow」「failed retrieving file … returned error: 429」「too many errors from mirror…, skipping」などと表示される</th><td>ダウンロード先のサーバ（ミラー）の通信が遅い、または混み合って受け付けを一時的に制限している（429）ため、別のミラーに切り替えている表示です。これだけでは失敗ではありません。最後まで待ち、最後に error で終わっていなければそのまま進めます。error で終わった場合は、同じコマンドをもう一度実行します（ダウンロード済みのファイルは使い回されます）。何度も止まる場合は、数分あけてから実行します。教室などで大勢が同時にダウンロードすると、制限がかかりやすくなります。</td></tr>
+          <tr><th>MSYS2 のインストール中に「failed retrieving file … Operation too slow」「failed retrieving file … returned error: 429」「failed retrieving file … Connection timed out」「too many errors from mirror…, skipping」などと表示される（日本語では「ファイル … を … から取得するのに失敗しました」「… からのエラーが多すぎるため、残りの処理ではスキップします」）</th><td>ダウンロード先のサーバ（ミラー）の通信が遅い、または混み合って受け付けを一時的に制限している（429）ため、別のミラーに切り替えている表示です。これだけでは失敗ではありません。最後まで待ち、最後の行が「Errors occurred, no packages were upgraded.」（日本語では「エラーが発生したため、パッケージは更新されませんでした。」）でなければ、そのまま進めます。この行で終わった場合は、同じコマンドをもう一度実行します（ダウンロード済みのファイルは使い回されます）。何度も止まる場合は、数分あけてから実行します。教室などで大勢が同時にダウンロードすると、制限がかかりやすくなります。</td></tr>
           <tr><th>プルのときに「dubious ownership」（安全でないリポジトリ）と表示される</th><td>VS Code のフォルダーの信頼（制限モード）とは別の、Git の安全確認です。保存先のフォルダを、管理者として作成した場合などに表示されます。開いているのが自分でクローンした <span class="mono">IoT_sensing_class</span> のフォルダであることを確かめてから、メッセージの中に表示される <span class="mono">git config --global --add safe.directory …</span> のコマンドを、そのまま PowerShellで実行し、もう一度プルします。</td></tr>
-          <tr><th>ビルド時に <span class="mono">opencv2/opencv.hpp</span> や <span class="mono">GL/glut.h</span> が見つからない</th><td>PART 02 の手順 01 のコマンドを、MSYS2 UCRT64 でもう一度実行してください。</td></tr>
+          <tr><th>ビルド時に「UCRT64 の OpenCV が入っていません」と表示される、または <span class="mono">opencv2/opencv.hpp</span> や <span class="mono">GL/glut.h</span> が見つからない</th><td>PART 02 の手順 01 のコマンドを、MSYS2 UCRT64 でもう一度実行してください（MINGW64 で構築した PC は、PART 01 から行います）。</td></tr>
           <tr><th>実行時に「DLL が見つからない」というエラーが出る</th><td>PART 02 の手順 02・03（PATH の設定と再起動）を行ってください。入力した文字列に、全角文字や余分な空白が含まれていないかも確認してください。</td></tr>
           <tr><th>PowerShell で <span class="mono">git</span> が見つからない</th><td>Git をインストールした後に、PowerShell を新しく起動し直してください。コマンドプロンプトではなく PowerShell を使います。</td></tr>
           <tr><th>「演習のフォルダの main.cpp を開いてから実行してください」と表示される</th><td>エディタで開いているファイルが、演習のフォルダ以外のもの（<span class="mono">common_functions</span> の中のファイルなど）になっています。<span class="mono">day1_setup_check/main.cpp</span> を開いてから、もう一度実行してください。</td></tr>
           <tr><th>胸のパネルに「camera: NOT FOUND」と表示される</th><td>カメラを開けていません。ウェブカメラの接続と、PART 06 のカメラの使用許可を確認してください。プログラムは 2 秒ごとにカメラを開き直すため、許可した後はそのまま待つと映像が表示されます。</td></tr>
-          <tr><th>カメラの映像が表示されない、または真っ黒になる</th><td>PART 06 のカメラの使用許可を確認してください。ほかのアプリの終了や、ウェブカメラの USB ケーブルの差し直しも試してください。</td></tr>
+          <tr><th>カメラの映像が表示されない、または真っ黒になる</th><td>PART 06 のカメラの使用許可を確認してください。ほかのアプリの終了や、ウェブカメラの USB ケーブルの差し直しも試してください。映像が真っ黒で、動きが 1 秒に 1 コマほどに遅くなる場合は、ほかのプログラムがカメラを使っています。前に実行したプログラムのウィンドウが残っていないか、Zoom・Teams・カメラのアプリが開いていないかを確かめ、すべて閉じてから実行し直してください。</td></tr>
           <tr><th>ソースコードに赤い波線が表示される</th><td>入力補完機能の誤表示で、ビルドと実行には影響しません。気になる場合は、コマンドパレット（<span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">P</span>）で「C/C++: Reset IntelliSense Database」を実行します。</td></tr>
           <tr><th>編集した内容が元に戻ってしまう</th><td>演習用プロジェクトをクラウド同期フォルダに保存しています。PART 05 の保存先（例：<span class="mono">C:\Developer</span>）に保存し直してください。</td></tr>
         </tbody>
